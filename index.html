@@ -379,6 +379,9 @@
       .muted{color:#555}
       .equation,.trace,.metric,.source-card,.brief-card{background:white;color:#111}
     }
+    .transfer-link{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 16px;margin:12px 0 16px;padding:12px 16px;border-left:3px solid var(--green);background:var(--greenSoft);font-size:.9rem}
+    .transfer-link>span{color:var(--green);font:600 .76rem monospace}
+    .transfer-link>a{color:var(--text);text-decoration:underline;text-underline-offset:.21em}
   </style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -516,6 +519,11 @@
 
         </div>
 
+        <div class="transfer-link">
+          <span>SU(3) · H1 / T0</span>
+          <a data-lang="tr" href="markov.html?lang=tr">Şimdiki durumdan kütle aralığına ↗</a>
+          <a data-lang="en" href="markov.html?lang=en">From the present state to a mass gap ↗</a>
+        </div>
         <div class="overview-spine" aria-label="Program spine">
           <div class="overview-spine-step"><span>01</span><strong><span data-lang="tr">Fiziksel sektör</span><span data-lang="en">Physical sector</span></strong><small><span data-lang="tr">Gauge tekrarını ayır</span><span data-lang="en">Remove gauge redundancy</span></small></div>
           <div class="overview-spine-arrow" aria-hidden="true">→</div>
@@ -533,6 +541,11 @@
         <div class="section-title">
           <div><h2 data-lang="tr">Argüman bağımlılık haritası</h2><h2 data-lang="en">Argument dependency map</h2><p data-lang="tr">Her düğümün rolünü, statüsünü, bağımlılıklarını ve başarısız olursa zincirde neyi kırdığını denetle.</p><p data-lang="en">Inspect each node's role, status, dependencies, and downstream failure effect.</p></div>
           <span class="status-chip target"><span data-lang="tr">Kaynak-temelli mimari</span><span data-lang="en">Source-grounded architecture</span></span>
+        </div>
+        <div class="transfer-link">
+          <span>SU(3) · H1 / T0</span>
+          <a data-lang="tr" href="markov.html?lang=tr">N1 · N4 · N5 — Simetri korunurken aralık kapanabilir mi? ↗</a>
+          <a data-lang="en" href="markov.html?lang=en">N1 · N4 · N5 — Can the gap close while symmetry persists? ↗</a>
         </div>
         <div class="instrument-modebar" aria-label="Argument map representation">
           <span class="instrument-mode-label"><span data-lang="tr">Görünüm</span><span data-lang="en">View</span></span>
@@ -843,6 +856,11 @@
 
       <section class="view" id="view-audit">
         <div class="section-title"><div><h2 data-lang="tr">İspat borcu ve kalite kapıları</h2><h2 data-lang="en">Proof debt and quality gates</h2><p data-lang="tr">Profesyonel bir araştırma programı yalnızca iddia üretmez; hangi kapıların kapanmadığını görünür tutar.</p><p data-lang="en">A professional research program does not just make claims; it keeps unresolved gates explicit.</p></div></div>
+        <div class="transfer-link">
+          <span>SU(3) · H1 / T0</span>
+          <a data-lang="tr" href="markov.html?lang=tr">G5 · Merkezde nötr kalan modu sına ↗</a>
+          <a data-lang="en" href="markov.html?lang=en">G5 · Test the centre-neutral mode ↗</a>
+        </div>
         <article class="card">
           <table class="audit-table">
             <thead><tr><th>ID</th><th data-lang="tr">Kapı</th><th data-lang="en">Gate</th><th data-lang="tr">Gerekli çıktı</th><th data-lang="en">Required output</th><th data-lang="tr">Statü</th><th data-lang="en">Status</th></tr></thead>

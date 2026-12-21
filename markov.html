@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SU(3) · Markov aktarımı ve kütle aralığı | Yang–Mills Research</title>
+<style>
+:root{color-scheme:dark;--ink:#e8eef5;--soft:#b4c4d3;--line:#314253;--mint:#91dfc2;--gold:#f3bf79;--panel:#111d28}
+*{box-sizing:border-box}body{margin:0;background:#0b1118;color:var(--ink);font:16px/1.62 system-ui,sans-serif}
+html[lang=tr] [lang=en],html[lang=en] [lang=tr]{display:none}
+main,header,footer{width:min(1060px,92%);margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--line)}a{color:#b8d9ff;text-underline-offset:4px}button,.switch{font:inherit;font-size:.9rem;background:var(--panel);border:1px solid #57728a;border-radius:7px;color:var(--ink);padding:7px 13px;cursor:pointer;text-decoration:none}button:hover,.switch:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,h3,p{margin:0 0 13px}h1,h2{font-family:Georgia,serif;line-height:1.12;font-weight:500;letter-spacing:-.025em}h1{font-size:clamp(34px,4.6vw,56px)}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:1.04rem;margin-top:24px}
+p,li,footer{color:var(--soft)}strong{color:var(--ink)}.tag{font:bold 12px/1.5 monospace;color:var(--mint);letter-spacing:.08em;margin-bottom:12px}
+section{padding:32px 0;border-bottom:1px solid var(--line)}.lead{font-size:1.11rem;max-width:85ch}.demo{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:23px 0 14px;display:grid;grid-template-columns:minmax(0,3fr) minmax(255px,2fr);align-items:center}
+.chart,.control{padding:22px;min-width:0}.control{border-left:1px solid var(--line)}svg{display:block;width:100%;height:auto}svg text{fill:var(--soft);font:15px system-ui,sans-serif}.keys{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.9rem}.fund{color:var(--mint)}.adj{color:var(--gold)}
+output,.num,.eq{font-variant-numeric:tabular-nums}.num{font-size:1.26rem}input{width:100%;accent-color:var(--gold);height:28px;margin:9px 0}.small{font-size:.9rem;color:var(--soft)}.stats{margin:16px 0 8px;padding-top:13px;border-top:1px solid var(--line)}.stats .row{margin:6px 0}
+.eq{padding:13px 18px;background:var(--panel);border-left:3px solid var(--mint);font:1.16rem/1.65 Georgia,serif;margin:15px 0;overflow-wrap:anywhere}
+.read{max-width:830px}.read p{margin:12px 0}details{margin-top:16px;border:1px solid var(--line);padding:13px 18px;border-radius:9px}summary{cursor:pointer;color:var(--mint);font-weight:600}footer{padding:24px 0 50px;font-size:.92rem}li{margin:8px 0}ol{padding-left:22px}
+@media(max-width:760px){.demo{grid-template-columns:1fr}.chart,.control{padding:15px}.control{border:0;border-top:1px solid var(--line)}section{padding:23px 0}header{font-size:.86rem}.keys{font-size:.8rem}svg text{font-size:19px}}
+@media print{body{--ink:#111;--soft:#222;--panel:white;--mint:#065443;--gold:#923e03;color:#111;background:white}nav,input,button{display:none}a{color:#234}section,.demo,.eq{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a id="back" href="./?v=6&amp;view=graph&amp;lang=tr&amp;node=n1">← Yang–Mills Research</a><nav>
+<a href="#criterion" lang="tr">Kanıt hedefi</a><a href="#criterion" lang="en">Proof target</a>
+<a class="switch" id="lang" href="?lang=en">EN</a></nav></header>
+<main>
+<section>
+<div class="tag">ROUTE G &nbsp; / &nbsp; N1 · N4 · N5 &nbsp; · &nbsp; 2026-12-21</div>
+<div lang="tr"><h1>Simetri korunurken aralık kapanabilir mi?</h1>
+<p class="lead">Evet. Aynı SU(3) simetrisini, aynı denge ölçüsünü ve tüm açık bölgelere erişimi koruyalım. Temel temsilin korelasyonu bile sabit kalırken başka bir gözlenebilirin bozunma hızı sıfıra yaklaşabilir.</p>
+<p class="small">T0 · Tek bir kapalı yolun holonomisi üzerinde tam çözülebilen örnek. Dört boyutlu Yang–Mills varlık ve kütle aralığı problemi açıktır.</p></div>
+<div lang="en"><h1>Can the gap close while symmetry persists?</h1>
+<p class="lead">Yes. Keep the same SU(3) symmetry, equilibrium measure and access to every open region. Even with the entire fundamental correlation curve fixed, another observable can decay arbitrarily slowly.</p>
+<p class="small">T0 · An exactly solvable example on the holonomy of one loop. The four-dimensional Yang–Mills existence and mass gap problem remains open.</p></div>
+<div class="demo">
+<div class="chart">
+<div class="keys"><span class="fund">━ W = Tr U</span><span class="adj">┄ A = |Tr U|² − 1</span></div>
+<svg viewBox="0 0 500 268" role="img" aria-labelledby="chartTitle">
+<title id="chartTitle">İki normalize korelasyon</title>
+<path d="M42 24H474M42 124H474M42 224H474M42 24V224M150 24V224M258 24V224M366 24V224M474 24V224" stroke="#34475a" fill="none"/>
+<g text-anchor="end"><text x="33" y="30">1</text><text x="33" y="130">½</text><text x="33" y="230">0</text></g>
+<g text-anchor="middle"><text x="42" y="250">0</text><text x="150" y="250">1</text><text x="258" y="250">2</text><text x="366" y="250">3</text><text x="474" y="250">4</text><text x="493" y="250">t</text></g>
+<path id="fund" fill="none" stroke="var(--mint)" stroke-width="3.8"/>
+<path id="adj" fill="none" stroke="var(--gold)" stroke-width="3.3" stroke-dasharray="8 5"/>
+</svg>
+<div class="small" lang="tr">Dikey eksen · Normalize bağlı korelasyon C(t)/C(0). Yatay eksen · Boyutsuz Öklid zamanı t.</div>
+<div class="small" lang="en">Vertical · Normalized connected correlation C(t)/C(0). Horizontal · Dimensionless Euclidean time t.</div>
+</div>
+<div class="control">
+<div class="row"><label for="rate"><span lang="tr">Adjoint temsilin hızı</span><span lang="en">Adjoint rate</span> s</label><output class="adj num" for="rate" id="sval">0.25</output></div>
+<input type="range" min="1" max="200" value="25" id="rate">
+<div class="row" id="presets"><button data-s="1"><span lang="tr">s = 0,01</span><span lang="en">s = 0.01</span></button><button data-s="100">s = 1</button><button data-s="200">s = 2</button></div>
+<div class="stats" aria-live="polite">
+<div class="row fund"><span>λ₃</span><span>1</span></div>
+<div class="row adj"><span>λ₈</span><span id="eight">0.25</span></div>
+<div class="row"><strong><span lang="tr">Model aralığı</span><span lang="en">Model gap</span> Δ</strong><strong class="num" id="gap">0.25</strong></div>
+<div class="small" id="reading"></div>
+</div></div></div>
+<p lang="tr">s değerini 0,01’e indir. t = 1 anında W korelasyonu yaklaşık %37’ye inerken A korelasyonunun yaklaşık %99’u kalır. W, U’nun normalize edilmemiş izidir. A ise aynı izden elde edilen, merkez etkisine duyarsız bir gözlenebilirdir.</p>
+<p lang="en">Set s to 0.01. At t = 1 the W correlation drops to about 37% while A retains about 99%. W is the unnormalized trace of U. A is a centre-neutral observable built from that same trace.</p>
+</section>
+<section class="read">
+<div class="tag">H1 · KTO / N1</div>
+<div lang="tr"><h2>Şimdiki durum neyi belirler?</h2>
+<p>KTO’nun bu çalışma hipotezinde çelişmezlik bağdaşan konfigürasyonları sınırlar. Rastgelelik mümkün gerçekleşmelerle, simetriler her yeniden kuruluşta korunan ilişkilerle ilgilidir. “Derleme” burada bu ilişkilerin her sahnede yeniden kurulmasını anlatır. Markov modeli, geçmişi ayrıca saklamadan şimdiki durumun yeterli olabileceğini sınar.</p>
+<p>Şimdiki x konfigürasyonundan bir sonraki sahnenin B kümesinde gerçekleşme olasılığını K(x, B) ile gösterelim. Markov koşulunda şimdiki x verildiğinde eski sahneler ek bilgi sağlamaz. Her boş olmayan açık B için K(x, B) &gt; 0 istemek ayrı bir erişim koşuludur. Sürekli uzayda tek bir noktaya pozitif olasılık vermek gerekmez.</p>
+<p>Simetriyle uyum K(gx, gB) = K(x, B), durağanlık ise μK = μ demektir. İkisi de bir gözlenebilirin değerini her gerçekleşmede aynı tutmayı gerektirmez. Tam korunan, sabit olmayan bir fiziksel gözlenebilir P<sub>t</sub>f = f sağlarsa ortalamasını çıkardığımızda sıfır enerjili bir mod kalır. Bu durum tekil vakum hedefiyle çatışır.</p></div>
+<div lang="en"><h2>What does the present determine?</h2>
+<p>This KTO working hypothesis uses non-contradiction to constrain compatible configurations, randomness to describe possible realizations and symmetry to identify relations preserved whenever a scene is reconstituted. The Markov model tests whether the present state suffices without a separate record of the past.</p>
+<p>Write K(x, B) for the probability of the next scene lying in B. Under the Markov condition, earlier scenes give no additional predictive information once x is specified. K(x, B) &gt; 0 for every nonempty open B is a separate accessibility assumption. Individual points may have probability zero.</p>
+<p>Symmetry compatibility means K(gx, gB) = K(x, B). Stationarity means μK = μ. Neither requires pathwise conservation of an observable. An exactly preserved nonconstant physical observable satisfying P<sub>t</sub>f = f for all t produces a zero-energy mode after centring, in conflict with the unique vacuum target.</p></div>
+<details open><summary><span lang="tr">T0 · İki eğrinin ve tam aralığın türetimi</span><span lang="en">T0 · Deriving both curves and the exact gap</span></summary>
+<p lang="tr">SU(3) üzerinde Haar olasılık ölçüsüyle, eşlenik dönüşümlerde değişmeyen fonksiyonları al. C pozitif Casimir operatörü, Z ise U, ωU ve ω²U üzerinde ortalama olsun. Burada ω = exp(2πi/3). Merkez çarpımı ile gauge eşlenikliği farklı işlemlerdir. SU(3) seçimi model girdisidir.</p>
+<p lang="en">Use class functions on SU(3) with Haar probability. C is the positive Casimir and Z averages over U, ωU and ω²U, where ω = exp(2πi/3). Centre multiplication and gauge conjugation are distinct. SU(3) is an input.</p>
+<div class="eq">H<sub>s</sub> = (s/3) C + (1 − 4s/9)(I − Z), &nbsp; 0 &lt; s ≤ 2<br>P<sub>t</sub> = exp(−tH<sub>s</sub>)</div>
+<p lang="tr">Isı yarıgrubu ile merkez ortalamasının uygulama sırası sonucu değiştirmez. İkinci çarpan, γ = 1 − 4s/9 için e<sup>−γt</sup>I + (1 − e<sup>−γt</sup>)Z olur. İki çarpan da Haar ölçüsüne göre ayrıntılı dengeyi sağlar. Bağlantılı kompakt grupta ısı çekirdeğinin pozitifliği t &gt; 0 için tam desteği sağlar.</p>
+<p lang="en">The heat semigroup commutes with centre averaging. With γ = 1 − 4s/9 the second factor is e<sup>−γt</sup>I + (1 − e<sup>−γt</sup>)Z. Both factors are reversible Markov operators. Heat kernel positivity on the connected compact group gives full support for t &gt; 0.</p>
+<div class="eq">C(p,q) = (p² + pq + q² + 3p + 3q)/3<br>λ(p,q) = s C(p,q)/3 + (1 − 4s/9) 1<sub>p−q ≢ 0 mod 3</sub></div>
+<p lang="tr">Karakterler sınıf fonksiyonlarının ortonormal bazıdır. Merkez fazı ω<sup>p−q</sup> olur. Merkez yükü taşıyanların en küçük Casimir değeri (1,0) ve (0,1) için 4/3’tür. Nötr, sabit olmayanların en küçüğü (1,1) için 3’tür. Gerçekten p + q ≥ 3 ise C ≥ 3 + 9/4 olur. Geriye kalan etiketler doğrudan denetlenir. 3 ⊗ 3̄ = 1 ⊕ 8 özdeşliği A formülünü verir. Bu iki karakterden yavaş sönümleneni modelin tam spektral aralığını verir.</p>
+<p lang="en">Characters form an orthonormal basis of class functions. The centre phase is ω<sup>p−q</sup>. The smallest charged Casimir is 4/3 at (1,0) and (0,1). The smallest nonconstant neutral one is 3 at (1,1). Indeed p + q ≥ 3 gives C ≥ 3 + 9/4, leaving only the smaller labels to check. The formula for A follows from 3 ⊗ 3̄ = 1 ⊕ 8. These two characters attain the full model gap.</p>
+<div class="eq">C<sub>W</sub>(t) = e<sup>−t</sup> &nbsp; · &nbsp; C<sub>A</sub>(t) = e<sup>−st</sup> &nbsp; · &nbsp; Δ<sub>s</sub> = min(1, s)</div>
+<p lang="tr">s = 1/n dizisinde her aralık pozitiftir, ortak pozitif alt sınır yoktur. s = 0 modele dahil değildir. Bu karşı örnek, simetri ve erişimden tek başına düzgün bir aralık çıkaran akıl yürütmeyi sınar.</p>
+<p lang="en">With s = 1/n each gap is positive and the infimum is zero. The family excludes s = 0. This tests the inference from symmetry and access alone to a uniform gap.</p>
+</details></section>
+<section class="read" id="criterion">
+<div class="tag">E1 · N1 / H1 · N3 → N5 → N6</div>
+<div lang="tr"><h2>Fiziksel aktarımda sınanacak eşitsizlik</h2>
+<p>Regülatör r = (a,L) için fiziksel Hamiltonyen Hᵣ, vakum enerjisi E₀ ve pozitif normalize vakum Ωᵣ verilsin. Birimsel temel durum dönüşümü Uᵣf = Ωᵣf altında aşağıdaki operatörün Markov özelliği taşıdığını varsayalım. Bunun için pozitifliği koruyan bir yarıgrup ve uygun fiziksel ölçü gerekir.</p></div>
+<div lang="en"><h2>The inequality to test on physical transfer</h2>
+<p>For regulator r = (a,L), take a physical Hamiltonian Hᵣ, ground energy E₀ and positive normalized vacuum Ωᵣ. Under the unitary ground-state transform Uᵣf = Ωᵣf, assume the operator below is Markov. This requires a positivity-preserving semigroup and an appropriate physical measure.</p></div>
+<div class="eq">Pᵣ(t) = Uᵣ<sup>−1</sup> exp[−t(Hᵣ − E₀)] Uᵣ &nbsp; · &nbsp; Pᵣ(t)1 = 1</div>
+<p lang="tr">Burada t Öklid zamanı, μᵣ ise vakum olasılık ölçüsüdür. Sayısal örnekleme için seçilmiş bir Markov zincirinin karışma hızı fiziksel enerji vermez. X bugünkü durum olsun. Y ve Y′, X verildiğinde aynı Pᵣ(t) yasasından koşullu bağımsız iki mümkün sahne olsun. X’i μᵣ ile dağıtalım.</p>
+<p lang="en">Here t is Euclidean time and μᵣ is the vacuum probability measure. The mixing rate of an arbitrary Monte Carlo sampler does not yield a physical energy. Draw the present X from μᵣ. Given X, draw Y and Y′ independently from the same Pᵣ(t) law.</p>
+<div class="eq">Dᵣ(f) = ½ E |f(Y) − f(Y′)|²<br>= ‖f‖² − ‖Pᵣ(t)f‖² = ⟨f, (I − Pᵣ(2t))f⟩</div>
+<p lang="tr">İlk eşitliği koşullu varyans ve durağanlık, sonuncuyu öz-eşleniklik ve yarıgrup özelliği verir. Sabit bir fiziksel t &gt; 0 için her merkezlenmiş fiziksel f üzerinde, a ve L’den bağımsız bir 0 &lt; η &lt; 1 bulmayı hedefliyoruz.</p>
+<p lang="en">Conditional variance and stationarity give the first identity, self-adjointness and the semigroup law the last. At fixed physical t &gt; 0, seek 0 &lt; η &lt; 1 independent of a and L for every centred physical f.</p>
+<div class="eq">Dᵣ(f) ≥ η ‖f‖² &nbsp; ⇔ &nbsp; Δᵣ ≥ −log(1 − η)/(2t)</div>
+<p lang="tr">Δᵣ, seçilen vakuma dik sektörde enerji farkının infimumudur. Spektral teorem bu eşdeğerliği verir. Böylece aralık sorusu, aynı şimdiki durumdan erişilen iki sahnenin gözlenebilirler düzeyinde ne kadar ayrışmak zorunda olduğu sorusuna dönüşür. Bu yeniden ifade tek başına η üretmez.</p>
+<p lang="en">Δᵣ denotes the infimum of energy above the chosen vacuum on its orthogonal complement. The spectral theorem yields the equivalence. The question is how much two scenes accessible from the same present must differ in observable values, on average. The reformulation alone supplies no η.</p>
+<h3 lang="tr">Route G için yeterli koşul</h3><h3 lang="en">A sufficient Route G condition</h3>
+<p lang="tr">Merkezlenmiş fiziksel uzayı dik ölçek bloklarına ayır. B = I − Pᵣ(2t) ve Dⱼ = ⟨fⱼ,Bfⱼ⟩ olsun. Her regülatörde ortak bir d &gt; 0 ve simetrik, negatif olmayan bⱼₖ katsayıları için aşağıdakiler yeterlidir.</p>
+<p lang="en">Split the centred physical space into orthogonal scale blocks. Write B = I − Pᵣ(2t) and Dⱼ = ⟨fⱼ,Bfⱼ⟩. It suffices to establish the following with common d &gt; 0 and symmetric nonnegative coefficients bⱼₖ at each regulator.</p>
+<div class="eq">Dⱼ ≥ d ‖fⱼ‖² &nbsp; · &nbsp; |⟨fⱼ,Bfₖ⟩| ≤ bⱼₖ √(Dⱼ Dₖ) &nbsp; (j ≠ k)<br>κ = supᵣ supⱼ Σ<sub>k ≠ j</sub> bⱼₖ &lt; 1 &nbsp; ⇒ &nbsp; η = (1 − κ)d</div>
+<p lang="tr">Çapraz terimlerde 2√(DⱼDₖ) ≤ Dⱼ + Dₖ kullanınca Dᵣ(f) ≥ (1 − κ) Σ Dⱼ çıkar. B sınırlı olduğu için sonlu toplamlardan kapanışa geçilir. Gerekirse d küçültülür. H1 yükü, bu iki tahmini gerçek fiziksel ölçüyle ispatlamaktır. Hamiltonyen formu için öne sürülmüş blok katsayılarını B için yeniden doğrulamak gerekir.</p>
+<p lang="en">Apply 2√(DⱼDₖ) ≤ Dⱼ + Dₖ to the cross terms to obtain Dᵣ(f) ≥ (1 − κ) Σ Dⱼ. Boundedness of B extends finite sums by continuity. Decrease d if necessary. The H1 task is to prove both estimates for the actual physical measure. Hamiltonian form bounds need separate verification for B.</p>
+<details open>
+<summary><span lang="tr">H1 · İki gözlem kümesiyle yeter koşul</span><span lang="en">H1 · A sufficient two-view criterion</span></summary>
+<div lang="tr">
+<p>Y sahnesinde iki ayrı gözlem kümesi seçelim. Qᵢ, i numaralı kümenin bilgisine (Fᵢ) göre koşullu beklenti olsun. Merkezlenmiş uzayda bu iki dik izdüşümün görüntüleri arasındaki en büyük mutlak korelasyona ρ diyelim. Sabit olmayan aynı fiziksel bilgiyi iki kümede de eksiksiz okuyabiliyorsak ρ = 1 olur ve bu sınır işe yaramaz.</p>
+<p>İkinci girdi, her küme verildiğinde geriye kalan belirsizliği ölçer. Her i için, Y’nin hem X hem i numaralı gözlem verildiğindeki koşullu yasası, yalnız o gözlem verildiğindeki yasanın ε katına en az eşit olsun. Bu, hemen her koşulda tüm ölçülebilir olaylar için istenen güçlü bir alt sınırdır.</p>
+</div>
+<div lang="en">
+<p>Choose two sets of observables on the same scene Y. Let Qᵢ be conditional expectation given view i (Fᵢ), and ρ the maximal absolute correlation between the two projection ranges on centred functions. If both views determine the same nonconstant observable, ρ = 1 and the bound is vacuous.</p>
+<p>For each i assume that the conditional law of Y given both X and view i dominates ε times the law given only view i. This strong lower bound must hold for every measurable event almost surely.</p>
+</div>
+<div class="eq">Law(Y | X, Fᵢ) ≥ ε Law(Y | Fᵢ)<br>Dᵣ(f) ≥ ε ‖(I − Qᵢ)f‖² &nbsp; ⇒ &nbsp; η = ε(1 − ρ)/2</div>
+<p lang="tr"><strong>Kanıt.</strong> Ek bilgiye koşullamak ortalama varyansı azaltır. Varyans sabitlere göre en küçük kare hatası olduğundan ölçü alt sınırı bu hata için de geçerlidir. İki eşitsizliği topla. u = Q₁f, v = Q₂f için ‖u + v‖² ≤ (1 + ρ)(‖u‖² + ‖v‖²). Ayrıca ‖u‖² + ‖v‖² = ⟨f,u + v⟩. Cauchy–Schwarz ile toplam en çok (1 + ρ)‖f‖² olur. Sonuç buradan çıkar.</p>
+<p lang="en"><strong>Proof.</strong> Conditioning further decreases mean variance. Variance is the minimum squared error over constants, so measure domination bounds this error from below. Add the two inequalities. With u = Q₁f and v = Q₂f, ‖u + v‖² ≤ (1 + ρ)(‖u‖² + ‖v‖²). Since ‖u‖² + ‖v‖² = ⟨f,u + v⟩, Cauchy–Schwarz bounds this sum by (1 + ρ)‖f‖², giving the result.</p>
+<p lang="tr"><strong>İlk kontrol.</strong> Tek yol modelinde W ile |W|² bu amaçla iki bağımsız bilgi kaynağı olamaz. İkinci bilgi birinciden okunur ve ρ = 1 çıkar. Ayrı uzamsal bölgelerdeki gauge-değişmez gözlem aileleri adaydır. Ortak akı verisi, büyüyen hacimde ε’nin sönmesi veya ρ’nun 1’e yaklaşması bu yolu tıkayabilir. Fiziksel ölçüde ortak ε &gt; 0 ve ρ &lt; 1 henüz gösterilmedi.</p>
+<p lang="en"><strong>First check.</strong> For a single loop, W already determines |W|², hence ρ = 1. Gauge-invariant families in separate spatial regions are candidates. Shared flux information, vanishing ε with volume or ρ approaching one could obstruct this route. Uniform ε &gt; 0 and ρ &lt; 1 remain unproved for the physical measure.</p>
+</details>
+<h3 lang="tr">Çürütme deneyi · N4 / N5</h3><h3 lang="en">Falsification test · N4 / N5</h3>
+<p lang="tr">Aynı fiziksel boyuttaki kapalı yollarda W ve |W|² gözlenebilirlerini ayrı ayrı vakum ortalamasından arındır. Varyansı pozitif her f için Rᵣ(f) = ⟨f,Pᵣ(2t)f⟩ / ‖f‖² hesapla. Daralan kafes ve büyüyen hacim boyunca Rᵣ → 1 veren tek bir dizi, önerilen düzgün alt sınırı çürütür. Bu sonuç limit teorisinde aralığın yokluğunu tek başına kanıtlamaz.</p>
+<p lang="en">On loops of fixed physical size, subtract the vacuum means of W and |W|² separately. For each positive-variance f compute Rᵣ(f) = ⟨f,Pᵣ(2t)f⟩ / ‖f‖². A single sequence with Rᵣ → 1 as spacing shrinks and volume grows refutes the proposed uniform bound. It would not by itself prove a gapless continuum theory.</p>
+<div class="eq">Rᵣ(f) &gt; 0 &nbsp; ⇒ &nbsp; Δᵣ ≤ −log Rᵣ(f) / (2t)</div>
+<p lang="tr"><strong>Yön önemli.</strong> Sonlu sayıda gözlenebilir yalnız üst sınır verir. Alt sınır için tüm fiziksel modlar kontrol edilmelidir. N6’da dört boyutlu etkileşimli kuramın inşası, vakum ve spektral sınırın limite taşınması ile Osterwalder–Schrader koşulları açık kalır. Modelin s parametresi kafes aralığıyla özdeşleştirilmemiştir.</p>
+<p lang="en"><strong>The direction matters.</strong> Finitely many probes give only an upper bound. A lower bound requires control of all physical modes. N6 still requires construction of the interacting four-dimensional theory, vacuum and gap transfer to the limit and Osterwalder–Schrader conditions. The model parameter s has not been identified with the lattice spacing.</p>
+</section>
+</main>
+<footer>
+<strong lang="tr">Kaynaklar ve kapsam</strong><strong lang="en">Sources and scope</strong>
+<ol>
+<li><a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf">Jaffe &amp; Witten · Quantum Yang–Mills Theory</a> — E0</li>
+<li><a href="https://doi.org/10.1007/BF01614090">Lüscher (1977) · Euclidean lattice gauge transfer matrix</a> — E1</li>
+<li><a href="https://arxiv.org/abs/hep-lat/0006022">Bali (2000) · SU(3) representations, Table I</a> — E1</li>
+<li><a href="https://github.com/KayraMergen/yang-mills-mass-gap-interactive/blob/main/V6_2_RESEARCH_STATUS.md">Route G · v6.2</a> · <a href="https://github.com/KayraMergen/yang-mills-mass-gap-interactive/blob/main/KTO_ROUTE_G_ONTOLOGY_BRIDGE.md">KTO · H1</a></li>
+</ol>
+<p lang="tr">21 Aralık 2026 tarihli çalışma eki. Kaynaklar hedefi, aktarım çerçevesini ve temsil verilerini destekler. Buradaki iki bozunma hızına sahip model ve koşullu varyans önerisi bu eke aittir. Arşivlenmiş v6.0.0 sürümünden ayrıdır.</p>
+<p lang="en">Working supplement dated 21 December 2026. The references support the target, transfer framework and representation data. The two-rate example and conditional variance proposal belong to this supplement, separate from archived v6.0.0.</p>
+</footer>
+<script>
+const el = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const en = params.get('lang') === 'en';
+document.documentElement.lang = en ? 'en' : 'tr';
+if(en) {
+  document.title = 'SU(3) · Markov transfer and the mass gap | Yang–Mills Research';
+  el('lang').textContent = 'TR';
+  el('chartTitle').textContent = 'Two normalized correlations';
+  el('back').href = './?v=6&view=graph&lang=en&node=n1';
+}
+const ref = document.referrer && new URL(document.referrer);
+if(ref && ref.origin===location.origin && /^\/(index\.html)?$/.test(ref.pathname) && ['https:','http:'].includes(ref.protocol)) el('back').href=ref.href;
+const range = el('rate');
+if (/^[0-9]{1,3}$/.test(params.get('step'))) range.value=params.get('step');
+function curve(rate) {
+  const points=[];
+  for(let i=0;i<=200;i++) points.push((i?'L':'M')+(42+432*i/200)+' '+(224-200*Math.exp(-rate*i/50)));
+  return points.join(' ');
+}
+el('fund').setAttribute('d',curve(1));
+function render(update) {
+  const s=Number(range.value)/100;
+  const format=x=>x.toLocaleString(en?'en-US':'tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  el('sval').value=el('eight').textContent=format(s);
+  el('gap').textContent=format(Math.min(1,s));
+  el('adj').setAttribute('d',curve(s));
+  el('reading').textContent = en ? (s<1?'The neutral mode sets the gap.':s===1?'The two curves coincide.':'The fundamental mode sets the gap.') :
+    (s<1?'Aralığı nötr mod belirliyor.':s===1?'İki eğri örtüşüyor.':'Aralığı temel mod belirliyor.');
+  el('lang').href='?lang='+(en?'tr':'en')+'&step='+range.value+location.hash;
+  if(update && location.protocol!=='file:') history.replaceState(null,'','?lang='+document.documentElement.lang+'&step='+range.value+location.hash);
+}
+range.addEventListener('input',()=>render(false));
+range.addEventListener('change',()=>render(true));
+for(const b of document.querySelectorAll('[data-s]')) b.onclick=()=>{range.value=b.dataset.s;render(true);};
+window.addEventListener('hashchange',()=>render(false));
+render(false);
+</script>
+</body>
+</html>
