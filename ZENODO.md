@@ -49,3 +49,28 @@ https://github.com/KayraMergen/yang-mills-mass-gap-interactive
 The v6.0.0 record was prepared manually as a new version of the existing Zenodo
 record so that its DOI could be reserved and embedded in the archived files
 before publication.
+
+## Shape-space research supplement (2026-12-21)
+
+The live website and repository contain a newer, **unarchived** research supplement
+at commit `967e1a8a639a5e299ef0da0c9be53a487594f0aa` (shape-su3-r1).
+The website now features the all-versions concept DOI
+[10.5281/zenodo.22739745](https://doi.org/10.5281/zenodo.22739745)
+as the persistent project identifier. This **does not** mean the new supplement
+has been deposited in Zenodo. The v6.0.0 DOI remains attached only to v6.0.0.
+
+### Zenodo publication checklist for the account owner
+
+1. Open the [existing v6.0.0 record](https://zenodo.org/records/22754261) while signed in and select **New version** (not New upload).
+2. Include the updated source snapshot and research notes (especially
+   `SHAPE_SPACE.md`, `assets/js/shape-space.js`, `assets/css/shape-space.css`,
+   `scripts/test-shape-space.cjs`, `index.html`, `markov.html`).
+3. Reserve a **new version DOI**, then update the exact-version fields in
+   `CITATION.cff`, the website citation text, BibTeX, release notes and
+   this register before finalizing the archive. Do not overwrite historical DOI metadata.
+4. Describe the project as an interactive research programme with exact finite-graph
+   examples and a proposed interacting strong-coupling bound **pending independent
+   proof audit**, not a solution of the continuum Clay problem.
+5. Publish the new Zenodo version and verify the DOI resolves to the exact files.
+
+No Zenodo publication is claimed as of this note.
