@@ -50,27 +50,17 @@ The v6.0.0 record was prepared manually as a new version of the existing Zenodo
 record so that its DOI could be reserved and embedded in the archived files
 before publication.
 
-## Shape-space research supplement (2026-12-21)
+## Latest version — v6.1.0 (2026-12-21)
 
-The live website and repository contain a newer, **unarchived** research supplement
-at commit `967e1a8a639a5e299ef0da0c9be53a487594f0aa` (shape-su3-r1).
-The website now features the all-versions concept DOI
-[10.5281/zenodo.22739745](https://doi.org/10.5281/zenodo.22739745)
-as the persistent project identifier. This **does not** mean the new supplement
-has been deposited in Zenodo. The v6.0.0 DOI remains attached only to v6.0.0.
+- **Exact DOI:** [10.5281/zenodo.25478872](https://doi.org/10.5281/zenodo.25478872)
+- **Source archive:** `yang-mills-mass-gap-interactive-main.zip` (uploaded manually by the account owner)
+- **Research scope:** KTO-inspired shape-space geometry; SU(3) holonomy and representation-theoretic finite-graph calculations; an interacting strong-coupling spectral lower-bound **draft requiring independent audit**.
+- **Scientific status:** the 4D continuum Yang–Mills existence and mass-gap problem remains open; no proof is claimed.
+- **Concept DOI (all versions):** [10.5281/zenodo.22739745](https://doi.org/10.5281/zenodo.22739745).
+- **Earlier exact version v6.0.0:** [10.5281/zenodo.22754261](https://doi.org/10.5281/zenodo.22754261).
 
-### Zenodo publication checklist for the account owner
+The new DOI was reserved in the owner's Zenodo new-version draft. The owner subsequently confirmed publication in conversation. Automated retrieval of the new Zenodo landing page was unavailable during this repository update; its external resolution and archive contents should be checked independently.
 
-1. Open the [existing v6.0.0 record](https://zenodo.org/records/22754261) while signed in and select **New version** (not New upload).
-2. Include the updated source snapshot and research notes (especially
-   `SHAPE_SPACE.md`, `assets/js/shape-space.js`, `assets/css/shape-space.css`,
-   `scripts/test-shape-space.cjs`, `index.html`, `markov.html`).
-3. Reserve a **new version DOI**, then update the exact-version fields in
-   `CITATION.cff`, the website citation text, BibTeX, release notes and
-   this register before finalizing the archive. Do not overwrite historical DOI metadata.
-4. Describe the project as an interactive research programme with exact finite-graph
-   examples and a proposed interacting strong-coupling bound **pending independent
-   proof audit**, not a solution of the continuum Clay problem.
-5. Publish the new Zenodo version and verify the DOI resolves to the exact files.
+### Source-snapshot provenance warning
 
-No Zenodo publication is claimed as of this note.
+The Zenodo ZIP was uploaded **before** these post-publication GitHub citation changes. It may therefore contain older `CITATION.cff` metadata or a previous GitHub commit despite the new Zenodo record's v6.1.0 label. The Zenodo record's deposited bytes are authoritative for that specific DOI, and this repository's later citation fixes do **not** retroactively modify them. This provenance distinction should remain explicit.
