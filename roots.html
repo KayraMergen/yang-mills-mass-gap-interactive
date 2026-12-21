@@ -1,0 +1,69 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karmaşık köklerden uzaya · R2 / Yang–Mills Research</title>
+<script>if(new URLSearchParams(location.search).get('lang')==='en'){document.documentElement.lang='en';document.title='From complex roots to space · R2 / Yang–Mills Research'}</script>
+<style>
+*{box-sizing:border-box}html[lang=tr] [lang=en],html[lang=en] [lang=tr]{display:none}
+body{background:#0b1118;color:#e8edf2;font:17px/1.65 system-ui;margin:auto;max-width:950px;padding:0 5% 60px;overflow-wrap:anywhere}
+nav,.row{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:center}nav{padding:22px 0;justify-content:space-between;border-bottom:1px solid #354452;font-size:15px}
+a{color:#aecdde;text-underline-offset:4px}a:hover{color:white}h1,h2{font-family:Georgia,serif;line-height:1.14;font-weight:400;text-wrap:balance}h1{font-size:clamp(37px,6vw,62px);margin:16px 0}h2{font-size:32px;margin:10px 0}p{color:#c0ced9}b{color:#f3f7fb}
+section,header{padding:34px 0;border-bottom:1px solid #354452}small{font:600 13px monospace;letter-spacing:.1em;color:#9dc4af}
+.eq{background:#131f29;padding:14px 18px;border-left:3px solid #9dc4af;font:clamp(17px,3vw,22px)/1.65 Georgia,serif;color:#ccede1}
+.go{color:#0b181d;background:#abd6c6;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:600}.go:hover{background:white;color:#183534}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(13px,2vw,16px)}th,td{text-align:right;padding:9px 3px;border-bottom:1px solid #354452}th:first-child,td:first-child{text-align:left}td:nth-child(3){color:#ace5c8}summary{color:#aecdde;cursor:pointer}details{margin-top:18px}
+</style></head><body>
+<nav><a href="./">← Yang–Mills Research</a><a id="switch" href="?lang=en"><span lang="tr">English</span><span lang="en">Türkçe</span></a></nav>
+<main>
+<header><small>R2 &nbsp; / &nbsp; 21.12.2026 &nbsp; / &nbsp; SU(3)</small>
+<div lang="tr"><h1>Karmaşık köklerden uzaya</h1><p>Bir iç durumu iki ayrı yoldan başlangıç noktasına taşıyalım. Her iki yol da onu değişmeden geri getirebilir mi? Seçtiğimiz dönüşler için yalnız sıfır vektörü bunu başarır. Bu kısıt, dalganın en düşük frekansını nasıl etkiler?</p>
+<p><b>Araştırma sürüyor.</b> Sonuç, sabit bir bağlantıdaki klasik dalga alanı için geçerli. Kuantum Yang–Mills varlık ve kütle aralığı problemi açık.</p></div>
+<div lang="en"><h1>From complex roots to space</h1><p>Transport an internal state around two loops. Can it return unchanged along both? For our choice of rotations, only the zero vector can. What does this imply for the lowest wave frequency?</p><p><b>Work in progress.</b> The result concerns a classical wave in a fixed background. Quantum Yang–Mills existence and the mass gap remain open.</p></div>
+<div class="row"><a class="go" href="roots-lab.html"><span lang="tr">3B dalga deneyini aç ↗</span><span lang="en">Open 3D experiment (TR) ↗</span></a><a href="roots.pdf">PDF · TR</a><a href="koklerden_evren.py" download>Python ↓</a></div></header>
+<section><small>01 / A₂</small>
+<div lang="tr"><h2>Bir kök nasıl uzaklık verir?</h2><p>ω, birimin gerçel olmayan bir küp kökü olsun. Bir sayıyı eşleniğiyle çarpmak, sıfır dışındaki her noktaya pozitif bir uzunluk karesi atar.</p></div>
+<div lang="en"><h2>How does a root define distance?</h2><p>Take a nonreal cube root of unity ω. Multiplying an element by its complex conjugate gives a positive squared length away from zero.</p></div>
+<div class="eq">2 |p + qω|² = 2(p − q/2)² + 3q²/2</div>
+<p lang="tr">Gerçel p ve q bir düzlem, tamsayı p ve q ise A₂ örgüsünü verir. ω ile çarpma 120° dönüşü gerçekleştirir. Bu dönüş simetrik metriği bir çarpana kadar belirler. Pozitif işareti ve birimi biz seçiyoruz.</p>
+<p lang="en">Real p and q give a plane. Integer p and q give the A₂ lattice. Multiplication by ω rotates by 120° and determines the symmetric metric up to a factor. We choose the positive sign and scale.</p></section>
+<section><small>02 / MONSTROUS MOONSHINE</small>
+<div lang="tr"><h2>Gürültü hangi yapıya izin verir?</h2><p>Özdual bir üçlü kod ve en az altı ağırlık koşuluyla en küçük inşa 12 adet A₂ kopyası kullanır. Normalleştirilmiş 1.024 işaret düzeninden 12’si koşulları sağladı. Bu oran yalnız bu örneklem için geçerlidir. Rastgeleliğin bu yapıyı seçmesini sağlayan bir yasa henüz yok.</p><p>Üçlü Golay koduyla birleştirme, Niemeier örgüsü ve Weyl kaydırması üzerinden Leech örgüsüne ulaşıyoruz. Bilinen orbifold inşası Moonshine modülünü verir. Monster bu modülün otomorfizma grubudur. Dereceli iz katsayıları temsilleri sayar. Bunlara zamandaki olay sıklığı anlamı vermek ek bir varsayım gerektirir.</p></div>
+<div lang="en"><h2>What does noise allow?</h2><p>With a self-dual ternary code of minimum weight at least six, the smallest construction uses 12 copies of A₂. Of 1,024 normalized sign patterns, 12 passed. This fraction depends on the sample space. A mechanism selecting this structure from noise remains open.</p><p>Ternary Golay gluing gives a Niemeier lattice. A Weyl shift leads to the Leech lattice, and the standard orbifold construction gives the Moonshine module with Monster symmetry. Graded traces encode representation data. Interpreting coefficients as frequencies of events in time would require an additional law.</p></div></section>
+<section><small>03 / ζ⁷ = 1</small>
+<h2 lang="tr">Konum ve iç durum</h2><h2 lang="en">Position and internal state</h2>
+<div class="eq">ζ = exp(2πi/7) &nbsp; · &nbsp; tⱼ = ζʲ + ζ⁻ʲ<br>G = 7I − 2 𝟙𝟙ᵀ &nbsp; · &nbsp; spec(G) = {1, 7, 7}</div>
+<p lang="tr">Üç gerçel gömmede t₁, t₂, t₃ görüntülerinin Gram matrisi pozitiftir. R = ℤ[t₁] halkasında konumları R/(Lm)R ile tanımlıyoruz. Üç eşlenik ve toplamları −1 komşu adımlarını verir. Periyot, komşuluk ve bu kökün seçimi model girdileridir. Sürekli uzaya m büyüdükçe bir limit ile geçiyoruz.</p>
+<p lang="en">The three real embeddings give a positive Gram matrix for t₁, t₂, t₃. In R = ℤ[t₁] we use the quotient R/(Lm)R as the set of positions. The three conjugates and their sum −1 define four steps. The period, adjacency and root are model inputs. Continuity enters through a limit as m increases.</p>
+<p lang="tr">Moonshine’ın q⁴ katmanındaki 196.883 boyutlu temsilin üç kopyası ayrı bir karmaşık iç uzay sağlar. Virasoro hesabındaki eksenleri kenarlara atıyoruz. Bu seçim Monster’ın fiziksel renk simetrisini zorunlu kıldığını göstermez.</p>
+<p lang="en">Three copies of the 196,883-dimensional representation at q⁴ provide a separate complex multiplicity space. We assign axes from a Virasoro calculation to edges. This choice does not derive physical colour symmetry from the Monster.</p>
+<details><summary><span lang="tr">Taşıma matrislerini kur</span><span lang="en">Construct the transport matrices</span></summary><div class="eq">u = (√30, √41, 2)ᵀ / √75<br>D = diag(1, ζ, ζ⁴) &nbsp; · &nbsp; uⱼ = Dʲu<br>Tⱼ = exp[2πi(I − 3uⱼuⱼ*)/(7k)] &nbsp; (j = 0, 1, 2)<br>T₃ = T₀T₁T₂</div></details></section>
+<section id="bound"><small>04 / SU(3)</small>
+<h2 lang="tr">İki kapalı yolun enerji maliyeti</h2><h2 lang="en">The energy cost of two loops</h2>
+<div class="eq">Dⱼψ(x) = Tⱼψ(x + sⱼ) − ψ(x)<br>H = Σⱼ wⱼ Dⱼ*Dⱼ / (7a²)<br>ψₙ₊₁ = 2ψₙ − ψₙ₋₁ − a²Hψₙ</div>
+<p lang="tr">Uzay adımı a = ℓ/m ve ağırlıklar (1, 1, 1, 2). İki kare çevrimin her kenarı k adım içerir. İlk çevrimin sabit bıraktığı iç doğruyu ikinci çevrim korumaz. İki sapmanın kareleri toplamı bu yüzden her birim vektör için pozitiftir. PDF’nin 7–8. sayfalarında bu gözlemden kutu boyutu L’den bağımsız sınırı türetiyoruz.</p>
+<p lang="en">Use spacing a = ℓ/m and weights (1, 1, 1, 2). Each side of two square loops takes k steps. The two loop transports fix distinct lines. Their combined squared deviation is positive on every unit vector. Pages 7–8 of the PDF derive a bound independent of box size L.</p>
+<div class="eq">λₘᵢₙ(H) &gt; 3(m/k)² / (112ℓ²)</div>
+<p lang="tr"><b>Karşı deney.</b> Bağlantıyı birim seçince sabit alanın maliyeti sıfırlanır. Aynı geometri farklı bir sonuç verir. Bağ ağırlıklarını en fazla %25 değiştirip sabit tutmak ise alt sınırın en az dörtte üçünü korur.</p>
+<p lang="en"><b>Control.</b> Identity transport gives a constant field zero cost on the same geometry. In contrast, changing the edge weights by up to 25% and freezing them retains at least three quarters of the bound.</p></section>
+<section><small>05 / L = 4 · ℓ = 1</small>
+<h2 lang="tr">İnceltme yasası sonucu değiştiriyor</h2><h2 lang="en">The refinement rule changes the result</h2>
+<table><caption>λₘᵢₙ(H)</caption><thead><tr><th>m</th><th>k = 1</th><th>k = m</th><th>k = m²</th></tr></thead><tbody>
+<tr><td>1</td><td>0.452976</td><td>0.452976</td><td>0.452976</td></tr>
+<tr><td>2</td><td>0.640920</td><td>0.457141</td><td>0.303088</td></tr>
+<tr><td>4</td><td>2.563679</td><td>0.431446</td><td>0.083954</td></tr>
+<tr><td>8</td><td>9.903696</td><td>0.425946</td><td>0.021072</td></tr>
+<tr><td>16</td><td>39.259533</td><td>0.424944</td><td>0.005271</td></tr></tbody></table>
+<p lang="tr">k = m için bu periyodik kutuda sürekli limit 0,42492648. İç dönüşler daha hızlı inceldiğinde eşik sıfıra gider. Bu değerler fiziksel parçacık kütlesi ölçmez.</p>
+<p lang="en">For k = m, the continuum limit in this periodic box is 0.42492648. Faster refinement of internal rotations closes the threshold. These values do not measure particle masses.</p>
+<div lang="tr"><h2>Tamsayılarla geri dönüş</h2><p>’t Hooft’un belirlenimci otomat yaklaşımını ve Sazonov’un uygulanabilirlik sorusunu ayrı bir deneyle sınadık. Sonlu bir modülde (x,y) → (y,F(y) − x) dönüşümünün tersi (y,z) → (F(y) − z,y) olur. 512 konumda 100 ileri ve 100 geri adım başlangıcı tam olarak verdi. Dalga modelinin enerji ispatını yuvarlanmış otomata taşımıyoruz.</p>
+<p><b>Açık soru</b> — Taşımalar da alanla birlikte evrilirse iki çevrimin ortak bir sabit yön edinmesini ne engeller? Bu sorunun yanıtı, statik gürültüden komşuluk seçimi ve zamanın yönü henüz açık.</p></div>
+<div lang="en"><h2>Reversing integer dynamics</h2><p>Inspired by ’t Hooft’s deterministic automata and Sazonov’s question of feasibility, we tested a separate finite rule. Modulo a fixed integer, (x,y) → (y,F(y) − x) has inverse (y,z) → (F(y) − z,y). At 512 sites, 100 forward and 100 backward steps recovered the input exactly. Energy conservation for the wave has not been established for this rounded automaton.</p>
+<p><b>Open question</b> — If transport evolves with the field, what prevents the loops from acquiring a common fixed direction? Selection of adjacency from static noise and the arrow of time also remain open.</p></div></section>
+<section><small><span lang="tr">KAYNAKLAR VE DENETİM</span><span lang="en">SOURCES AND VERIFICATION</span></small>
+<p><a href="roots.pdf">Köklerden bir model evrene (PDF · TR)</a> · <a href="koklerden_evren.py" download>Python 3.10+ / NumPy</a></p>
+<code>python koklerden_evren.py</code>
+<ul><li><a href="https://arxiv.org/abs/1411.6571">Duncan, Griffin &amp; Ono · Moonshine</a></li>
+<li><a href="https://arxiv.org/abs/1707.02954">Carnahan · 51 constructions of the Moonshine module</a></li>
+<li><a href="https://arxiv.org/abs/1405.1548">’t Hooft · The Cellular Automaton Interpretation of Quantum Mechanics</a></li>
+<li><a href="https://gwern.net/doc/philosophy/logic/1995-sazonov.pdf">Sazonov · On Feasible Numbers</a></li>
+<li><a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf">Jaffe &amp; Witten · Quantum Yang–Mills Theory</a></li></ul>
+<a href="./">← Yang–Mills Research</a></section></main>
+<script>const sw=document.getElementById('switch');sw.href='?lang='+(document.documentElement.lang==='en'?'tr':'en')+location.hash</script></body></html>

@@ -1,0 +1,136 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Köklerden bir model evrene • R2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#142d39;font:15px/1.55 system-ui,sans-serif}main{width:min(1230px,95%);margin:18px auto 46px}.top,header,.line,.toolbar,.row,.chips{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.top{border-bottom:1px solid #b9ceca;padding:8px 0 14px}.cap,.brand{font-weight:750;font-size:11px;letter-spacing:1.7px;color:#0b6864}.brand{font-size:13px}.brand:before{content:"";display:inline-block;width:21px;height:12px;margin-right:10px;background:#00766e}h1{font:normal clamp(30px,3.8vw,48px)/1.12 Georgia,serif;letter-spacing:-1.3px;margin:19px 0 7px}p{margin:7px 0}header{margin-bottom:20px}header p,.muted,small{color:#48616b}header p{font-size:15px}small{font-size:12px;line-height:1.5}h2{font:normal 25px Georgia,serif;margin:3px 0 13px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:15px}section,aside{border-radius:12px;border:1px solid #cddad7;background:#fffefa;padding:20px}.stage{position:relative;background:#0c202f;overflow:hidden;color:#e3f8f3;padding:0;border:0;display:flex;flex-direction:column}.stage .cap{color:#79dcca}.stage .line{padding:17px 20px 0}.stage .line span:last-child,.num,.read{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}.stage small{color:#b8d3da}.stage canvas{display:block;width:100%;height:clamp(335px,39vw,470px);flex:1;min-height:0;touch-action:none;cursor:grab}.frame{flex:1;min-height:340px;position:relative}.frame canvas{position:absolute;height:100%;width:100%;inset:0}.toolbar{padding:12px 18px;gap:7px;border-top:1px solid #314452}.row{gap:7px}button,select{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #c3d5d0;color:#123742;border-radius:7px;background:#f3f7f5;padding:9px 12px}button:hover,select:hover{filter:brightness(.93)}.toolbar button{background:#153749;color:#fff;border-color:#345268}.toolbar #play{background:#99edcf;color:#0d3436}.right{display:grid;gap:15px}label{display:block;font-size:13px;font-weight:650;margin:12px 0 4px}select{width:100%}input{accent-color:#057364}input[type=range]{width:100%;cursor:pointer}.read{font-size:14px;color:#006862;font-weight:700}hr{border:0;border-top:1px solid #d4dfdc;margin:14px 0}.chips{margin:10px 20px 15px}.scale{display:inline-block;background:linear-gradient(90deg,#265771,#40c1c8,#b0f6cd,#ffc061,#ff7847);width:86px;height:7px;border-radius:7px;margin:0 7px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.stats section{padding:16px}.num{font-size:22px;font-weight:600;margin:3px 0}.two{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}.note{background:#e4f2ec;padding:12px 14px;border-radius:6px;margin-top:14px;color:#13443f;font-size:14px}.formula{font:18px/1.6 Georgia,serif;margin:13px 0 16px;text-align:center;color:#0a615a}.b{font-weight:700}#chart{width:100%;height:213px;display:block}.legend{display:flex;gap:16px;font-size:12px;font-weight:600;flex-wrap:wrap}.foot{margin:18px 3px;font-size:13px;color:#455f69}.active{box-shadow:0 0 0 1px #5bcebf inset}details{margin-top:12px}summary{font-weight:600;cursor:pointer}a{color:#006b65}.tab{font-size:12px;background:#dfefea;padding:4px 10px;border-radius:27px;color:#005d57}
+@media(max-width:895px){.grid{grid-template-columns:1fr}.stage{min-height:505px}.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.toolbar{padding:11px}.toolbar button{font-size:12px;padding:8px}.num{font-size:17px}.stats section{padding:10px}.chips{margin:7px 12px 12px}.top{gap:3px}header{margin-bottom:13px}h1{margin-top:10px}.stage .line{font-size:12px}.cap{font-size:10px}}
+</style></head><body>
+<main><div class="top"><a href="roots.html" style="color:#006b65">← Araştırma / Research</a><span class="cap">KÖKLER VE YAYILIM &nbsp; • &nbsp; 01</span></div>
+<header><div><h1>Köklerden bir model evrene</h1><p>Yedinci birim köklerden konum, iç dönüş ve dalga yayılımı.</p></div><span class="tab">Sonlu model · periyodik sınırlar</span></header>
+<p style="margin-bottom:18px">Sabit SU(3) bağlantısı altında klasik dalga deneyi. Kuantum Yang–Mills kütle aralığı açık bir problemdir.</p><div class="grid">
+<section class="stage"><div class="line"><span class="cap">ALAN ŞİDDETİ &nbsp; | &nbsp; ψ*ψ</span><span id="frame">0</span></div>
+<div class="frame"><canvas id="scene" aria-label="Döndürülebilen üç boyutlu alan şiddeti"></canvas></div>
+<div class="chips"><small>Düşük <i class="scale"></i> Yüksek</small><small id="help">Görünümü döndürmek için sürükle</small></div>
+<div class="toolbar"><div class="row"><button id="play">▶ Başlat</button><button id="step">+1 adım</button><button id="reset">Başa al</button></div><div class="row"><button id="all" class="active">Hacim</button><button id="slice">Orta kesit</button></div></div>
+</section>
+<aside><div class="cap">DENEY AYARLARI</div>
+<label for="m">Uzay inceltmesi · m</label><select id="m"><option value="2">2 · 512 konum</option><option value="3">3 · 1.728 konum</option><option selected value="4">4 · 4.096 konum</option><option value="6">6 · 13.824 konum</option></select>
+<label for="law">İç dönüş inceltmesi · k</label><select id="law"><option value="1">Sabit · k = 1</option><option selected value="m">Eşleşmiş · k = m</option><option value="mm">Hızlı · k = m²</option></select>
+<label for="kind">Taşıma</label><select id="kind"><option value="full">Üç farklı eksen</option><option value="single">Tek eksen</option><option value="flat">Birim dönüş</option></select>
+<label for="noise" class="line"><span>Bağ düzensizliği</span><span id="noisev" class="read"></span></label>
+<input type="range" min="0" max="25" value="0" id="noise" step="5"><small>Ağırlıklar bir kez seçilir. Aynı ayara dönünce aynı örnek yüklenir.</small><hr>
+<div class="line"><small>Uzay adımı a</small><span id="av" class="read"></span></div>
+<div class="line"><small>Kenar mertebesi</small><span id="order" class="read"></span></div>
+<div class="line"><small>İç dönüş sayısı k</small><span id="kv" class="read"></span></div>
+<p id="diagnosis" class="note"></p></aside></div>
+<div class="stats">
+<section><div class="cap">KORUNAN ENERJİ</div><div class="num" id="ener"></div><small>İki ardışık kesitten</small></section>
+<section><div class="cap">GÖRELİ SAPMA</div><div class="num" id="err"></div><small>Başlangıç enerjisine göre</small></section>
+<section><div class="cap">KARE İZİ / 3</div><div class="num" id="wilson"></div><small>İlk iki yönde, kenar başına k adım</small></section>
+<section><div class="cap">λ₀ ALT SINIRI</div><div class="num" id="bound"></div><small>Hesaplanan güvence, ℓ = 1</small></section></div>
+<div class="two">
+<section><h2>İnceltme neyi değiştirir?</h2>
+<p class="muted">Referans hesabında L = 4, düzenli bağlar ve üç farklı eksen kullanılır. Düşey ölçek logaritmiktir.</p>
+<canvas id="chart" aria-label="Üç inceltme kuralında en düşük özdeğer"></canvas>
+<div class="legend"><span style="color:#a34425">● Sabit</span><span style="color:#006f65">● Eşleşmiş</span><span style="color:#4455ab">● Hızlı</span></div>
+<small>Grafik sabit referans verisidir. Kalın çizgi seçilen inceltme kuralını gösterir. Üstteki deneyde düzensizliği değiştirmen grafiği etkilemez.</small></section>
+<section><h2>Ne korunuyor?</h2><p>Her nokta üç karmaşık bileşen taşır. Komşunun durumu bir iç dönüşle karşılaştırılır. Dört yöndeki farklar birlikte sonraki kesiti belirler.</p>
+<div class="formula">ψ<sub>n+1</sub> = 2ψ<sub>n</sub> − ψ<sub>n−1</sub> − a²Hψ<sub>n</sub></div>
+<p>Başlangıçta iki kesit eşittir. Merkezdeki düzgün darbenin alan şiddeti gösterilir. Görünürlük için renkler her karede en yüksek değere göre ölçeklenir. Toplam şiddet değişebilir.</p>
+<details><summary>Karşılaştırma deneyi</summary><p>Başlat ve 50 adım izle. Ardından birim dönüşe geç. Bu durumda sabit bir alanın maliyeti sıfırdır. Tek eksen seçeneğinde iki kare de birim dönüş verir. Küçük periyodik kutudaki sınır koşulları yine de bir maliyet bırakabilir.</p></details>
+</section></div><div class="foot">Buradaki zaman, seçilmiş bir fark denkleminin adım sayısıdır. Model, sabit bir arka planda klasik alan yayılımını hesaplar. Fiziksel evrenin simülasyonu veya Yang–Mills kütle aralığının ispatı değildir.</div></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),pi=Math.PI,scene=$('scene'),chart=$('chart');
+let m,k,n,N,a,kind,noise,T,nn,weights,pos,now,prev,next,buf,tick,E0,run=false,last=0,yaw=.68,pitch=-.39,slice=false;
+const f=(x,d=5)=>x.toFixed(d).replace('.',','),coord=(x,y,z)=>((x+n)%n*n+(y+n)%n)*n+(z+n)%n;
+function prod(A,B){const C=new Float64Array(18);for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let h=0;h<3;h++){
+let r=6*i+2*h,s=6*h+2*j,p=6*i+2*j;C[p]+=A[r]*B[s]-A[r+1]*B[s+1];C[p+1]+=A[r]*B[s+1]+A[r+1]*B[s]}return C}
+function rotation(j,K){
+const u=[Math.sqrt(30/75),Math.sqrt(41/75),Math.sqrt(4/75)],d=[0,1,4],h=kind==='flat'?0:2*pi/(7*K),M=new Float64Array(18);
+if(kind==='single')j=0;
+for(let r=0;r<3;r++)for(let s=0;s<3;s++){
+let p=6*r+2*s,b=2*pi/7*j*(d[r]-d[s]);
+M[p]=+(r===s)*Math.cos(h)+u[r]*u[s]*(Math.cos(b-2*h)-Math.cos(b+h));
+M[p+1]=+(r===s)*Math.sin(h)+u[r]*u[s]*(Math.sin(b-2*h)-Math.sin(b+h));}return M}
+function adj(M){return M.map((_,i)=>(i%2?-1:1)*M[6*(Math.floor(i/2)%3)+2*Math.floor(i/6)+i%2])}
+const B=Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>2*Math.cos(2*pi*(1+i)*(1+j)/7)));
+function vec(x,y,z){return B.map(row=>(row[0]*x+row[1]*y+row[2]*z)/n)}
+function setup(){
+pause();m=+$('m').value;n=4*m;N=n**3;a=1/m;k=$('law').value==='m'?m:$('law').value==='mm'?m*m:1;
+kind=$('kind').value; noise=+$('noise').value/100;tick=0;
+T=[0,1,2].map(j=>rotation(j,k));T.push(prod(prod(T[0],T[1]),T[2]));
+nn=new Int32Array(4*N);weights=new Float64Array(4*N);pos=[];now=new Float64Array(6*N);buf=new Float64Array(6*N);next=new Float64Array(6*N);
+let seed=1207,ss=0;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+for(let x=0;x<n;x++)for(let y=0;y<n;y++)for(let z=0;z<n;z++){
+let i=coord(x,y,z),p=x-n/2,q=y-n/2,r=z-n/2;
+nn.set([coord(x+1,y,z),coord(x,y+1,z),coord(x,y,z+1),coord(x+1,y+1,z+1)],i*4);
+for(let j=0;j<4;j++)weights[4*i+j]=(j===3?2:1)*(1+noise*(2*random()-1))/7;
+let v=vec(p,q,r);pos.push([...v,p,q,r]);now[i*6]=Math.exp(-v.reduce((s,e)=>s+e*e,0)/.064);ss+=now[i*6]**2;}
+for(let i=0;i<now.length;i++)now[i]/=Math.sqrt(ss);
+prev=now.slice();operator();E0=energy();$('noisev').textContent='%'+Math.round(100*noise);
+$('av').textContent=f(a,3);$('kv').textContent=k;$('order').textContent=kind==='flat'?'1':7*k;
+let L=rotation(0,1),R=rotation(1,1),C=prod(prod(L,R),prod(adj(L),adj(R)));
+$('wilson').textContent=f((C[0]+C[8]+C[16])/3,6);
+$('bound').textContent=kind==='full'?'> '+f(Math.floor((1-noise)*3/112*(m/k)**2*1e6)/1e6,6):'≥ 0';
+$('diagnosis').textContent=kind==='flat'?'Birim taşımada sabit alan sıfır maliyetlidir.':kind==='single'?'Tek eksende iki karenin de izi 3 olur. Pozitif alt sınırın ispatı burada uygulanmaz.':k===m?'Uzay ve iç dönüş aynı oranda inceliyor. Frekans eşiği korunuyor.':k>m?'İç dönüş daha hızlı inceliyor. Uzunluk başına dönüş zayıflıyor.':'Uzay inceliyor, kenar başına dönüş sabit kalıyor.';
+draw();plot();}
+function operator(){
+buf.fill(0);
+for(let i=0;i<N;i++)for(let j=0;j<4;j++){
+let x=i*6,y=nn[i*4+j]*6,w=weights[i*4+j],A=T[j];
+for(let l=0;l<6;l+=2){buf[x+l]+=w*now[x+l];buf[x+l+1]+=w*now[x+l+1];buf[y+l]+=w*now[y+l];buf[y+l+1]+=w*now[y+l+1];
+for(let b=0;b<6;b+=2){
+let q=w*A[3*l+b],r=w*A[3*l+b+1];
+buf[x+l]-=q*now[y+b]-r*now[y+b+1];buf[x+l+1]-=q*now[y+b+1]+r*now[y+b];
+buf[y+b]-=q*now[x+l]+r*now[x+l+1];buf[y+b+1]-=q*now[x+l+1]-r*now[x+l];}}}}
+function energy(){let v=0;for(let i=0;i<now.length;i++)v+=(now[i]-prev[i])**2+prev[i]*buf[i];return v/(2*a*a)}
+function step(){for(let i=0;i<now.length;i++)next[i]=2*now[i]-prev[i]-buf[i];[prev,now,next]=[now,next,prev];tick++;operator();draw()}
+function fit(el){let w=el.clientWidth,h=el.clientHeight,dpr=Math.min(devicePixelRatio,2);
+if(el.width!==Math.round(w*dpr)||el.height!==Math.round(h*dpr)){el.width=Math.round(w*dpr);el.height=Math.round(h*dpr)}
+let c=el.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);return [c,w,h]}
+function draw(){
+let [c,w,h]=fit(scene),en=energy();
+$('ener').textContent=f(en,6);$('err').textContent=(Math.abs((en-E0)/E0)).toExponential(2).replace('.',',');
+$('frame').textContent='n = '+tick+'   ·   t = '+f(tick*a,2);
+let ox=w/2,oy=h/2,scale=Math.min(w,h)*.186,ca=Math.cos(yaw),sa=Math.sin(yaw),cb=Math.cos(pitch),sb=Math.sin(pitch);
+function project([x,y,z]){const u=x*ca-z*sa,v=x*sa+z*ca;return [ox+scale*u,oy+scale*(y*cb-v*sb),v*cb+y*sb]}
+if(!slice){
+let bounds=[.0001,.0001];
+for(let i=0;i<8;i++){
+let p=project(vec(...[i&1,(i>>1)&1,(i>>2)&1].map(t=>(t-.5)*n)));
+bounds[0]=Math.max(bounds[0],Math.abs(p[0]-ox));bounds[1]=Math.max(bounds[1],Math.abs(p[1]-oy))}
+scale*=Math.min(.426*w/bounds[0],.414*h/bounds[1]);
+c.lineWidth=1;c.strokeStyle='#487581a0';for(let i=0;i<8;i++){
+let v=[i&1,(i>>1)&1,(i>>2)&1].map(t=>(t-.5)*n);
+for(let b=0;b<3;b++)if(!(i&(1<<b))){let y=v.slice();y[b]+=n;let p=project(vec(...v)),q=project(vec(...y));c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()}}}
+let data=[],max=1e-24;
+for(let i=0;i<N;i++){let p=pos[i];if(slice&&p[5]!==0)continue;let e=0;for(let j=6*i;j<6*i+6;j++)e+=now[j]**2;max=Math.max(max,e);
+let a=slice?[ox+(p[3]+.5)*Math.min(w,h)*.88/n,oy+(p[4]+.5)*Math.min(w,h)*.88/n,0]:project(p);data.push([...a,e])}
+data.sort((a,b)=>a[2]-b[2]);let size=(slice?Math.min(w,h):scale*4.25)/n;
+for(let [x,y,z,e] of data){let b=Math.pow(e/max,.36);
+if(b<.03&&!slice){c.fillStyle='#92c9d22c';c.fillRect(x,y,1.1,1.1);continue}
+let r=(.035+.138*b)*size;
+c.fillStyle=b>.86?'#ffad67':b>.59?'#fbe293':b>.37?'#96ebca':b>.18?'#42bbd5':'#43738b';
+c.globalAlpha=slice ? 0.2+0.8*b : Math.min(.99,.075+1.36*b);
+if(slice){let s=.82*size;c.fillRect(x-s/2,y-s/2,s,s)}else{c.beginPath();c.arc(x,y,r,0,2*pi);c.fill()}}
+c.globalAlpha=1}
+function plot(){
+let [c,w,h]=fit(chart),l=48,r=w-17,t=16,b=h-27,X=i=>l+(r-l)*i/4,Y=x=>b-(b-t)*(Math.log10(x)+3)/5;
+c.font='11px sans-serif';c.fillStyle='#48616b';c.textAlign='right';
+for(let n=-3;n<=2;n++){let y=Y(10**n);c.strokeStyle='#c7dad7';c.beginPath();c.moveTo(l,y);c.lineTo(r,y);c.stroke();c.fillText(String(10**n).replace('.',','),l-7,y+3)}
+c.textAlign='center';for(let i=0;i<5;i++)c.fillText('m='+2**i,X(i),b+19);
+let data=[[.452975606,.640919805,2.563679220,9.903695524,39.259532850],[.452975606,.457140518,.431445847,.425946337,.424944096],[.452975606,.303087594,.083954171,.021071820,.005270731]];
+data.forEach((a,j)=>{c.strokeStyle=c.fillStyle=['#a34425','#006f65','#4455ab'][j];c.lineWidth=$('law').selectedIndex===j?3.5:1.4;c.beginPath();a.forEach((x,i)=>c.lineTo(X(i),Y(x)));c.stroke();a.forEach((x,i)=>{c.beginPath();c.arc(X(i),Y(x),3,0,2*pi);c.fill()})})}
+function pause(){run=false;$('play').textContent='▶ Başlat'}
+$('play').onclick=()=>{if(run)pause();else{run=true;$('play').textContent='Ⅱ Duraklat'}};
+$('step').onclick=()=>{pause();step()};$('reset').onclick=setup;
+for(let id of ['m','law','kind','noise'])$(id).oninput=setup;
+function mode(s){slice=s;$('slice').classList.toggle('active',s);$('all').classList.toggle('active',!s);$('help').textContent=s?'Adres kesiti · üçüncü koordinat sabit':'Görünümü döndürmek için sürükle';draw()}
+$('slice').onclick=()=>mode(true);$('all').onclick=()=>mode(false);
+let drag=null;scene.onpointerdown=e=>{drag=[e.clientX,e.clientY];scene.setPointerCapture(e.pointerId)};
+scene.onpointermove=e=>{if(drag&&!slice){yaw+=(e.clientX-drag[0])*.009;pitch+=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];draw()}};
+scene.onpointerup=scene.onpointercancel=()=>drag=null;
+function loop(ts){if(run&&ts-last>110){step();last=ts}requestAnimationFrame(loop)}
+setup();window.addEventListener('resize',()=>{draw();plot()});requestAnimationFrame(loop);
+</script></body></html>
