@@ -5,8 +5,8 @@ const core = require('../assets/js/v6-core.js');
 
 const html = fs.readFileSync('index.html', 'utf8');
 const required = [
-  'v6.0.0 • Research Instruments & Advanced Analysis',
-  '<meta name="version" content="6.0.0" />',
+  'v6.1.0 • Shape-space and spectral research supplement',
+  '<meta name="version" content="6.1.0" />',
   'https://www.yangmillsresearch.org/',
   'ORCID: 0009-0001-9217-0917',
   'id="heroCiteBtn"',
@@ -21,6 +21,8 @@ const required = [
   'https://doi.org/10.1007/BF01645738',
   'https://doi.org/10.1007/BF01608978',
   'https://doi.org/10.5281/zenodo.22754261',
+  'https://doi.org/10.5281/zenodo.25478872',
+  'href="roots.html?lang=tr"', 'href="roots.html?lang=en"', 'href="roots-lab.html"',
   'https://doi.org/10.5281/zenodo.22739745',
   'assets/js/v6-core.js',
   'assets/js/v6-instrument-engine.js',
@@ -46,6 +48,7 @@ if (missing.length) {
 
 for (const file of [
   'CITATION.cff',
+  'roots.html', 'roots-lab.html', 'roots.pdf', 'koklerden_evren.py',
   'METHODOLOGY.md',
   'REFERENCES.md',
   'SCIENTIFIC_REVIEW.md',
@@ -113,8 +116,8 @@ if (!core.dependencyParity().ok) {
 
 
 const citation = fs.readFileSync('CITATION.cff', 'utf8');
-if (!citation.includes('version: 6.0.0') || !citation.includes('10.5281/zenodo.22754261')) {
-  console.error('CITATION.cff must identify the exact archived v6.0.0 release.');
+if (!citation.includes('version: 6.1.0') || !citation.includes('10.5281/zenodo.25478872')) {
+  console.error('CITATION.cff must identify the exact archived v6.1.0 release.');
   process.exit(1);
 }
 if (html.includes('10.5281/zenodo.22754261') === false || html.includes('10.5281/zenodo.22739745') === false) {
