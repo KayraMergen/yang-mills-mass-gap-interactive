@@ -3,6 +3,7 @@
 **Yazar:** Baran Çolakoğlu · [ORCID 0009-0001-9217-0917](https://orcid.org/0009-0001-9217-0917)  
 **Kapsam:** Yang–Mills varlık ve kütle aralığı Milenyum Problemi  
 **Durum:** Açık problem; bu çağrı bir çözüm veya ispat iddiası değildir. 
+
 **Tarih:** 22.12.2026
 
 ## Türkçe
