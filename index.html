@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="tr">
 <head>
+<script>
+  (() => {
+    const q = new URLSearchParams(location.search);
+    if (q.get('view') === 'world' || (!q.has('view') && !q.has('node') && !q.has('cg') && !location.hash)) {
+      const atlas = new URL('atlas.html',location.href);
+      if(q.get('lang')==='en') atlas.searchParams.set('lang','en');
+      if(q.get('view')==='world') atlas.hash='lab';
+      location.replace(atlas.href);
+    }
+  })();
+</script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Yang–Mills kütle aralığı için gauge-indirgenmiş spektral koersivite programının profesyonel etkileşimli araştırma konsolu." />
@@ -384,7 +395,6 @@
     .transfer-link>span{color:var(--green);font:600 .76rem monospace}
     .transfer-link>a{color:var(--text);text-decoration:underline;text-underline-offset:.21em}
   
-.world-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}.world-card{min-width:0}.world-card h3,.world-roadmap h3{margin:8px 0}.world-label{display:grid;grid-template-columns:110px 1fr 48px;gap:10px;align-items:center;margin:12px 0;font-size:.9rem}.world-label input{width:100%;accent-color:#84d6c5}.world-label output{font-variant-numeric:tabular-nums;text-align:right}.world-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.world-canvas{display:block;width:100%;height:255px;border:1px solid rgba(150,180,190,.22);border-radius:12px;background:radial-gradient(ellipse at 50% 45%,rgba(38,71,85,.45),rgba(10,18,27,.9));margin-top:12px}.world-readout{min-height:2.6em;color:var(--muted,#aab8c0);font-size:.92rem}.world-chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:20px 0}.world-chain span{padding:10px 13px;border:1px solid rgba(130,190,180,.3);border-radius:9px;background:rgba(28,51,56,.4);font-size:.88rem}.world-chain b{color:#7dd9c8}.world-claims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.world-claims div{padding:14px;border-left:2px solid #75c9bd;background:rgba(45,65,70,.18);display:flex;flex-direction:column;gap:8px}.world-claims span{font-size:.9rem;line-height:1.5;color:var(--muted,#b7c4c8)}.world-links{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.world-links a{color:#8bd8ca;text-decoration:underline}.world-download{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:14px 0 20px}.world-download p{max-width:780px}@media(max-width:850px){.world-grid{grid-template-columns:1fr}.world-claims{grid-template-columns:1fr}.world-download{align-items:flex-start;flex-direction:column}.world-label{grid-template-columns:90px 1fr 44px}}
 </style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -458,7 +468,7 @@
         <button class="navbtn" data-view="sources" type="button"><span class="nav-kicker">08</span><span class="nav-name"><span data-lang="tr">Kaynak Haritası</span><span data-lang="en">Source Map</span></span></button>
         <button class="navbtn" data-view="methodology" type="button"><span class="nav-kicker">09</span><span class="nav-name"><span data-lang="tr">Metodoloji</span><span data-lang="en">Methodology</span></span></button>
         <button class="navbtn" data-view="review" type="button"><span class="nav-kicker">10</span><span class="nav-name"><span data-lang="tr">Bilimsel İnceleme</span><span data-lang="en">Scientific Review</span></span></button>
-        <button class="navbtn" data-view="world" type="button"><span class="nav-kicker">11</span><span class="nav-name"><span data-lang="tr">Birleşik Dünya Programı</span><span data-lang="en">Unified World Program</span></span></button>
+        <a class="btn primary" data-lang="tr" href="atlas.html">← Yeni deneyler</a><a class="btn primary" data-lang="en" href="atlas.html?lang=en">← New experiments</a>
       </nav>
       <div class="side-status">
         <strong data-lang="tr">Bilimsel statü</strong><strong data-lang="en">Scientific status</strong>
@@ -1053,74 +1063,7 @@
           </div>
         </div>
       </section>
-          <section class="view" id="view-world">
-        <div class="section-title"><div>
-          <h2 data-lang="tr">Birleşik dünya modeli: tek araştırma hattı</h2><h2 data-lang="en">Unified world model: one research route</h2>
-          <p data-lang="tr">Birleşik PDF’deki üç metni aynı program ve açık kanıt yükümlülükleri etrafında gösterir. Bu sayfa simülasyonları matematiksel modeller olarak sunar; fiziksel Yang–Mills sonucu olarak değil.</p>
-          <p data-lang="en">This page places the three texts in the combined PDF around one program and explicit proof obligations. Simulations are mathematical models, not physical Yang–Mills results.</p>
-        </div></div>
-        <article class="ss world-download">
-          <div><span class="ss-k">ARAŞTIRMA DOSYASI · 79 SAYFA</span>
-          <h3 data-lang="tr">Birleşik araştırma dosyasını aç</h3><h3 data-lang="en">Open the combined research volume</h3>
-          <p data-lang="tr">Ana sonlu-simetri metni, Kareler ve Aralık, Grup İşlemlerinden Bir Dünya Modeline. Her metnin kendi kaynakçası ve iç kapağı dosyada korunmuştur. Bu derleme yeni bir Zenodo sürümü veya yeni DOI değildir.</p>
-          <p data-lang="en">The finite-symmetry manuscript, Squares and Intervals, and A World Model from Group Operations. Each manuscript’s internal cover and bibliography are retained. This compilation is not a new Zenodo release and has no new DOI.</p></div>
-          <a class="btn primary" href="Dunya_Formulu_Birlesik.pdf" target="_blank" rel="noopener"><span data-lang="tr">PDF’yi indir ↗</span><span data-lang="en">Download PDF ↗</span></a>
-        </article>
-        <div class="world-grid">
-          <article class="analysis-card world-card">
-            <div class="ss-k">MODEL 01 · SONLU SİMETRİ → YÖRÜNGE</div>
-            <h3 data-lang="tr">Grup sözcüğüyle yörünge</h3><h3 data-lang="en">Orbit from a group word</h3>
-            <p data-lang="tr">Dₙ’de r döndürür, s yansımayı değiştirir. Rastgele seçilen işlemler sonlu grupta bir yürüyüş üretir. Bu, sonlu eylem ve yörüngeyi gösterir; uzayın fiziksel olarak üretildiğini göstermez.</p>
-            <p data-lang="en">In Dₙ, r rotates and s toggles reflection. Randomly selected operations generate a walk in a finite group. This displays a finite action and orbit, not physical emergence of space.</p>
-            <label class="world-label"><span>n</span><input id="worldDn" type="range" min="3" max="12" value="7"><output id="worldDnOut">7</output></label>
-            <div class="world-actions"><button class="btn primary" id="worldWalk" type="button"><span data-lang="tr">Yürüyüşü başlat</span><span data-lang="en">Start walk</span></button><button class="btn" id="worldReset" type="button"><span data-lang="tr">Sıfırla</span><span data-lang="en">Reset</span></button></div>
-            <canvas class="world-canvas" id="worldOrbit" aria-label="Dihedral group random walk visualization"></canvas>
-            <p class="world-readout" id="worldWalkReadout" aria-live="polite"></p>
-          </article>
-          <article class="analysis-card world-card">
-            <div class="ss-k">MODEL 02 · KOMPLEKS KÖKLER → YOĞUNLUK</div>
-            <h3 data-lang="tr">Birim çemberde kökler</h3><h3 data-lang="en">Roots on the unit circle</h3>
-            <p data-lang="tr">n’inci birim kökler Cₙ alt grubunu verir. n büyüdükçe bu sonlu noktalar birim çemberde sıklaşır; limit fikri, her sonlu grubun tek başına süreklilik verdiği anlamına gelmez.</p>
-            <p data-lang="en">The nth roots of unity form the subgroup Cₙ. As n grows, these finite point sets become dense on the unit circle; this limit does not mean one finite group creates continuity.</p>
-            <label class="world-label"><span>n</span><input id="worldRootsN" type="range" min="3" max="96" value="12"><output id="worldRootsNOut">12</output></label>
-            <label class="world-label"><span data-lang="tr">Dönme</span><span data-lang="en">Rotation</span><input id="worldRootsTheta" type="range" min="0" max="628" value="0"><output id="worldRootsThetaOut">0°</output></label>
-            <canvas class="world-canvas" id="worldRoots" aria-label="Roots of unity and complex rotation"></canvas>
-            <p class="world-readout" id="worldRootsReadout"></p>
-          </article>
-          <article class="analysis-card world-card">
-            <div class="ss-k">MODEL 03 · SONLU HAMILTONYEN</div>
-            <h3 data-lang="tr">Spektral aralık deneyi</h3><h3 data-lang="en">Finite spectral-gap experiment</h3>
-            <p data-lang="tr">Döngü grafiği Laplasyeni ve ayarlanabilir bir potansiyel, sonlu bir Hermit operatörü tanımlar. Özdeğerler doğrudan hesaplanır. Çıkan aralık yalnız bu oyuncak matrisin spektral aralığıdır.</p>
-            <p data-lang="en">A cycle-graph Laplacian and adjustable potential define a finite Hermitian operator. Its eigenvalues are computed directly. The resulting gap belongs only to this toy matrix.</p>
-            <label class="world-label"><span data-lang="tr">Düğüm</span><span data-lang="en">Nodes</span><input id="worldSpecN" type="range" min="4" max="18" value="10"><output id="worldSpecNOut">10</output></label>
-            <label class="world-label"><span data-lang="tr">Potansiyel g</span><span data-lang="en">Potential g</span><input id="worldSpecG" type="range" min="0" max="300" value="80"><output id="worldSpecGOut">0.80</output></label>
-            <canvas class="world-canvas" id="worldSpectrum" aria-label="Finite toy Hamiltonian spectrum"></canvas>
-            <p class="world-readout" id="worldSpectrumReadout" aria-live="polite"></p>
-          </article>
-        </div>
-        <article class="ss world-roadmap">
-          <div class="ss-k">ONE PROGRAM · OPEN GATES</div>
-          <h3 data-lang="tr">Tek hattın matematiksel yükümlülükleri</h3><h3 data-lang="en">Mathematical obligations on the single route</h3>
-          <div class="world-chain" aria-label="Research route">
-            <span>sonlu ilişkisel girdi</span><b>→</b><span>grup eylemi / sözcük</span><b>→</b><span>graf, holonomi, gözlenebilir</span><b>→</b><span>sonlu fiziksel form</span><b>→</b><span>uniform alt sınır</span><b>→</b><span>continuum YM</span>
-          </div>
-          <p data-lang="tr">Sonlu inşalar, graf spektrumları ve koşullu alt sınırlar bu hattın ilk basamaklarıdır. Ana PDF’deki 1.0576c iddiası kendi belirttiği grafik/ağırlık/plaquette koşullarına bağlı aday sonuçtur; dört boyutlu continuum kuramının inşası ve fiziksel kütle aralığına aktarım kanıtlanmış değildir.</p>
-          <p data-lang="en">Finite constructions, graph spectra, and conditional bounds are early stages of this route. The 1.0576c statement in the main PDF is a candidate result under its stated graph, weight, and plaquette assumptions; construction of the four-dimensional continuum theory and transfer to a physical mass gap are not established.</p>
-          <div class="world-claims">
-            <div><b>1 · Temsil</b><span>Monster/Moonshine ve sonlu simetri ilişkileri, ayrıca kaynak/temsil gerekçesi gerektirir. Moonshine tek başına SU(3) gauge alanı veya continuum limit üretmez.</span></div>
-            <div><b>2 · Fizik</b><span>Sonlu-regülatör hesabı continuum limit değildir. Fiziksel Hilbert uzayı, vakum izdüşümü ve ortak birimlerde uniform δ &gt; 0 ayrıca kurulmalıdır.</span></div>
-            <div><b>3 · Statü</b><span>Her simülasyon [F: sonlu matematiksel model] statüsündedir. [T: fiziksel temsil] ve [O: ontolojik yetki] için ayrı köprü sertifikaları gerekir.</span></div>
-          </div>
-          <div class="world-links">
-            <a href="https://github.com/KayraMergen/kto-research/blob/ontology/zone-core-v0.1-2026-10-06/knowledge/CURRENT_YM_PROOF_DEBTS.md" target="_blank" rel="noopener">Güncel Route-G kanıt borçları ↗</a>
-            <a href="https://github.com/KayraMergen/kto-research/blob/ontology/zone-core-v0.1-2026-10-06/physics/yang-mills/README.md" target="_blank" rel="noopener">YM fizik ve köprü statüsü ↗</a>
-            <a href="https://github.com/KayraMergen/kto-research/tree/phenomenology-status-system-v0.1/ontology" target="_blank" rel="noopener">P36/P43 kaynak ve iddia statüsü ↗</a>
-          </div>
-          <p class="small muted" data-lang="tr">Öncelik kaydı: G0-Fc → G0-Fp → G0-F → G0-E → G0-C. İlk açık teknik hedef G0-Fc’de CL-S2 kovaryans ilişkisinin kısıt, metrik ve ölçeklerle kurulmasıdır; sonraki kapılar ve continuum aktarımı da açıktır.</p>
-          <p class="small muted" data-lang="en">Priority record: G0-Fc → G0-Fp → G0-F → G0-E → G0-C. The first open technical target is CL-S2 in G0-Fc: establish the covariance relation with restrictions, metrics, and scales explicit. Later gates and continuum transfer remain open.</p>
-        </article>
-      </section>
-</main>
+          </main>
   </div>
 </div>
 
@@ -1834,20 +1777,4 @@
 <script src="assets/js/v6-analysis-ui.js"></script>
 <script src="assets/js/shape-space.js"></script>
 
-<script>
-(()=>{const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function canvas(id){const c=$(id),ctx=c.getContext('2d');function size(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,Math.round(r.width*d));c.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0)}size();new ResizeObserver(size).observe(c);return {c,ctx,w:()=>c.clientWidth,h:()=>c.clientHeight}}
-const orbit=canvas('worldOrbit'),roots=canvas('worldRoots'),spec=canvas('worldSpectrum');let walkTimer=null,walk={n:7,k:0,f:0,steps:0,vis:new Set(['0:0'])};
-function drawOrbit(){const {ctx,w,h}=orbit,n=walk.n;ctx.clearRect(0,0,w,h);const cx=w/2,cy=h/2,R=Math.min(w*.31,h*.39),r=12;for(let layer=0;layer<2;layer++){const rr=layer?R*.62:R;for(let k=0;k<n;k++){const ang=-Math.PI/2+2*Math.PI*k/n,x=cx+rr*Math.cos(ang),y=cy+rr*Math.sin(ang);ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=walk.vis.has(layer+':'+k)?'rgba(78,205,177,.85)':'rgba(130,155,170,.33)';ctx.fill();ctx.strokeStyle='rgba(170,210,215,.65)';ctx.stroke();ctx.fillStyle='#eaf4f1';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText((layer?'s':'')+'r'+k,x,y+3);const k2=(k+1)%n,a2=-Math.PI/2+2*Math.PI*k2/n,x2=cx+rr*Math.cos(a2),y2=cy+rr*Math.sin(a2);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.strokeStyle=layer?'rgba(230,174,92,.27)':'rgba(100,180,220,.25)';ctx.stroke();if(layer===0){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(cx+R*.62*Math.cos(ang),cy+R*.62*Math.sin(ang));ctx.strokeStyle='rgba(190,200,210,.35)';ctx.stroke()}}}const ang=-Math.PI/2+2*Math.PI*walk.k/n,rr=walk.f?R*.62:R,x=cx+rr*Math.cos(ang),y=cy+rr*Math.sin(ang);ctx.beginPath();ctx.arc(x,y,r+6,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.lineWidth=1;ctx.fillStyle='#fff';ctx.font='bold 11px system-ui';ctx.textAlign='left';ctx.fillText('▶',cx-R-22,cy-h*.37);$('worldWalkReadout').textContent=(document.body.classList.contains('lang-en')?'state ':'Durum ')+(walk.f?'s':'')+'r'+walk.k+' · '+(document.body.classList.contains('lang-en')?'distinct states ':'farklı durum ')+walk.vis.size+'/'+(2*n)+' · '+(document.body.classList.contains('lang-en')?'steps ':'adım ')+walk.steps}
-function resetWalk(){if(walkTimer)clearInterval(walkTimer);walkTimer=null;walk={n:+$('worldDn').value,k:0,f:0,steps:0,vis:new Set(['0:0'])};$('worldDnOut').value=walk.n;const btn=$('worldWalk');btn.dataset.running='false';btn.innerHTML='<span data-lang="tr">Yürüyüşü başlat</span><span data-lang="en">Start walk</span>';drawOrbit()}
-$('worldDn').addEventListener('input',resetWalk);$('worldReset').addEventListener('click',resetWalk);$('worldWalk').addEventListener('click',()=>{const btn=$('worldWalk');if(walkTimer){clearInterval(walkTimer);walkTimer=null;btn.dataset.running='false';btn.innerHTML='<span data-lang="tr">Yürüyüşü başlat</span><span data-lang="en">Start walk</span>';drawOrbit();return}btn.dataset.running='true';btn.innerHTML='<span data-lang="tr">Yürüyüşü duraklat</span><span data-lang="en">Pause walk</span>';walkTimer=setInterval(()=>{const a=Math.random();if(a<.38)walk.k=(walk.k+(walk.f?-1:1)+walk.n)%walk.n;else if(a<.76)walk.k=(walk.k+(walk.f?1:-1)+walk.n)%walk.n;else walk.f=1-walk.f;walk.steps++;walk.vis.add((walk.f?1:0)+':'+walk.k);drawOrbit();if(walk.steps>300){clearInterval(walkTimer);walkTimer=null;btn.dataset.running='false';btn.innerHTML='<span data-lang="tr">Yürüyüşü başlat</span><span data-lang="en">Start walk</span>';drawOrbit()}},reduce?400:280)});
-function drawRoots(){const {ctx,w,h}=roots;ctx.clearRect(0,0,w,h);const cx=w/2,cy=h/2,R=Math.min(w*.36,h*.41),n=+$('worldRootsN').value,theta=+$('worldRootsTheta').value/100;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.strokeStyle='rgba(150,190,200,.42)';ctx.stroke();for(let k=0;k<n;k++){const a=2*Math.PI*k/n,x=cx+R*Math.cos(a),y=cy-R*Math.sin(a);ctx.beginPath();ctx.arc(x,y,2.8,0,Math.PI*2);ctx.fillStyle='#65cbbc';ctx.fill()}const a=theta%(Math.PI*2),x=cx+R*Math.cos(a),y=cy-R*Math.sin(a);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.strokeStyle='#f6c46a';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fillStyle='#ffd17a';ctx.fill();ctx.lineWidth=1;ctx.fillStyle='#dbe8e8';ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText('z = cos θ + i sin θ',12,20);$('worldRootsNOut').value=n;$('worldRootsThetaOut').value=Math.round(theta*180/Math.PI)+'°';$('worldRootsReadout').textContent=(document.body.classList.contains('lang-en')?'|z|² = cos²θ + sin²θ = 1. Positive except z = 0.':'|z|² = cos²θ + sin²θ = 1. z = 0 dışında pozitiftir.')}
-$('worldRootsN').addEventListener('input',drawRoots);$('worldRootsTheta').addEventListener('input',drawRoots);
-function eig(A){const n=A.length;for(let it=0;it<60*n*n;it++){let p=0,q=1,m=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(A[i][j])>m){m=Math.abs(A[i][j]);p=i;q=j}if(m<1e-11)break;const phi=.5*Math.atan2(2*A[p][q],A[q][q]-A[p][p]),c=Math.cos(phi),s=Math.sin(phi);for(let k=0;k<n;k++){if(k===p||k===q)continue;const x=A[k][p],y=A[k][q];A[k][p]=A[p][k]=c*x-s*y;A[k][q]=A[q][k]=s*x+c*y}const app=A[p][p],aqq=A[q][q],apq=A[p][q];A[p][p]=c*c*app-2*s*c*apq+s*s*aqq;A[q][q]=s*s*app+2*s*c*apq+c*c*aqq;A[p][q]=A[q][p]=0}return A.map((r,i)=>r[i]).sort((a,b)=>a-b)}
-function drawSpec(){const n=+$('worldSpecN').value,g=+$('worldSpecG').value/100,A=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?2+g*(1-Math.cos(2*Math.PI*i/n)):0));for(let i=0;i<n;i++){A[i][(i+1)%n]-=1;A[i][(i+n-1)%n]-=1}const vals=eig(A),gap=vals[1]-vals[0],{ctx,w,h}=spec;ctx.clearRect(0,0,w,h);const pad=26,base=h-30,max=Math.max(...vals)*1.08||1,bw=(w-2*pad)/n;vals.forEach((v,i)=>{const bh=(base-24)*v/max,x=pad+i*bw;ctx.fillStyle=i===0?'#f3c56c':i===1?'#65cbbc':'rgba(110,158,177,.55)';ctx.fillRect(x+2,base-bh,bw-5,bh);ctx.fillStyle='#dce8e8';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText(v.toFixed(2),x+bw/2,base-bh-4)});ctx.strokeStyle='rgba(170,190,200,.3)';ctx.beginPath();ctx.moveTo(pad,base);ctx.lineTo(w-pad,base);ctx.stroke();$('worldSpecNOut').value=n;$('worldSpecGOut').value=g.toFixed(2);$('worldSpectrumReadout').textContent='λ₀ = '+vals[0].toFixed(4)+' · λ₁ = '+vals[1].toFixed(4)+' · Δtoy = '+gap.toFixed(4)+(document.body.classList.contains('lang-en')?' · finite toy matrix only':' · yalnız sonlu oyuncak matris')}
-$('worldSpecN').addEventListener('input',drawSpec);$('worldSpecG').addEventListener('input',drawSpec);
-window.addEventListener('resize',()=>{drawOrbit();drawRoots();drawSpec()});resetWalk();drawRoots();drawSpec()
-})();
-</script>
-</body>
-</html>
+</body></html>

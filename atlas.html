@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yang–Mills Research · Simetriden kütle aralığına</title>
+<meta name="description" content="Baran Çolakoğlu’nun sonlu simetriler, SU(3) ve Yang–Mills kütle aralığı üzerine araştırma taslağı. Altı etkileşimli deney ve 79 sayfalık metin.">
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#080f17;color:#eff3f4;font:16px/1.6 system-ui,sans-serif;--teal:#80edcf;--dim:#a9bbca;--line:#283743;--gold:#ffbf79}main,header,footer{width:min(1220px,91%);margin:auto}a{color:inherit;text-decoration:none}button,a,select{touch-action:manipulation}button,select,.cta{font:600 14px system-ui;color:inherit;border:1px solid #354758;background:#122230;border-radius:7px;padding:11px 15px;cursor:pointer}button:hover,select:hover,.cta:hover{border-color:var(--teal);color:var(--teal)}a:hover{color:var(--teal)}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+header,nav,.row,.tools,footer,.caption,.tabs,.head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,footer,.caption,.head{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid var(--line)}nav{gap:25px;font-size:14px;color:#ccdae3}.brand{display:flex;align-items:center;gap:12px;font-weight:650;letter-spacing:-.5px;font-size:19px}.brand svg{width:36px}.mini,.caption,.number,.eyebrow{font:12px/1.45 ui-monospace,Consolas,monospace;letter-spacing:1.35px;color:var(--teal);text-transform:uppercase}.mini{color:var(--dim)}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.06;letter-spacing:-.04em}h1{font-size:clamp(52px,5.9vw,86px);margin:25px 0 20px}em{color:var(--teal)}h2{font-size:clamp(35px,3.6vw,54px)}h3{font-size:32px;letter-spacing:-.025em}p{color:var(--dim);max-width:66ch}strong{color:#ebf6f7}.hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:38px 0 42px}.hero p{font-size:18px;max-width:42ch}.hero .row{margin:29px 0 19px}.primary,.primary:hover{background:var(--teal);color:#062222;border-color:transparent}.primary:hover{background:#adffe7}.cta{display:inline-flex;gap:18px;padding:14px 18px}.art{background:radial-gradient(ellipse,#12304470,transparent 69%)}svg{display:block;width:100%;overflow:visible}svg text{font-family:monospace}.caption{color:var(--dim);letter-spacing:.4px;text-transform:none;font-size:12px}.caption button{font-size:12px;padding:7px 12px;background:transparent}
+section{border-top:1px solid var(--line);padding:48px 0 60px}.head{margin:10px 0 28px;align-items:end}.head p{max-width:47ch;font-size:15px}.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-bottom:1px solid var(--line)}.tabs button{text-align:left;border:0;border-radius:0;border-bottom:2px solid transparent;color:#a9bbca;background:none;padding:15px 5px}.tabs button[aria-pressed=true],.tabs button:hover{color:var(--teal);border-color:currentColor;background:linear-gradient(transparent,#70ffcf09)}.number{margin-right:7px;color:inherit}
+.work{display:grid;grid-template-columns:1.42fr 1fr;gap:clamp(22px,4vw,62px);margin-top:30px}.stage{min-width:0}.plot{padding:14px;background:radial-gradient(ellipse at center,#152b3b,#0c1723 80%);border:1px solid var(--line);border-radius:12px}.plot svg{overflow:hidden}.tools{margin-top:14px;gap:9px}.tools button,.tools select{padding:10px 12px}.tools label{display:flex;flex:1 1 100%;align-items:center;gap:12px;min-width:0;font-size:14px}.tools input{flex:1;min-width:65px;width:90px;accent-color:var(--teal)}.tools output{font:14px monospace;color:var(--teal)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);padding:14px 5px 2px}.stats span{font-size:13px;color:var(--dim)}.stats b{display:block;color:white;font:clamp(16px,1.6vw,23px)/1.6 monospace;letter-spacing:-.5px}.stats span:last-child b{color:var(--teal)}article p{margin:14px 0;font-size:16px}article .eyebrow{display:inline-block;margin:4px 0 16px}.math{margin:20px 0;padding:13px 0 13px 16px;color:#f3e8ce;font:20px/1.5 Georgia,serif;border-left:2px solid var(--gold);background:#ffbf7906}.note{font-size:14px;color:#bbcedb}.bottom{margin-top:26px;justify-content:space-between}.link{color:var(--teal);font-size:14px}.reading{display:grid;grid-template-columns:1fr 2fr;gap:42px}.reading h2{margin:10px 0 20px}.reading p{margin-bottom:18px}details{border-top:1px solid var(--line);padding:17px 0}summary{cursor:pointer;font-size:18px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+';float:right;color:var(--teal)}details[open] summary:after{content:'−'}summary small{display:inline-block;font:13px monospace;width:80px;color:var(--teal)}details p{margin:14px 0 9px}.refs{display:grid;grid-template-columns:1fr 1fr;gap:42px}.refs a{display:block;border-bottom:1px solid var(--line);padding:12px 0;color:#cce7ed}.refs a:hover{color:var(--teal)}footer{padding:25px 0 45px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+@media(max-width:900px){.hero,.work,.reading,.refs{grid-template-columns:1fr}.hero{gap:20px}.art{max-width:610px}.tabs{grid-template-columns:repeat(3,1fr)}.hero p{max-width:54ch}nav{gap:14px}.work{gap:22px}.head{align-items:start}article{display:contents}.work h3{grid-row:1}.work article .eyebrow{display:none}.work article p,.work .math,.work .bottom{margin:0}.work article .intro{grid-row:2}.stage{grid-row:3}}@media(max-width:560px){nav{width:100%;justify-content:space-between;font-size:13px;gap:7px}nav button{padding:7px 10px}.hero{padding:32px 0}h1{font-size:12vw}.hero p{font-size:16px}.cta{font-size:13px;gap:8px;padding:12px}.tabs button{font-size:12px}.number{display:block}.plot{padding:6px}.stats span{font-size:11px}.stats b{font-size:14px}.caption{font-size:10px;gap:3px}summary small{display:block}section{padding:34px 0}.tools label{flex-basis:100%}.reading{gap:15px}.mini,.eyebrow{font-size:11px}.brand{font-size:17px}}
+</style></head><body>
+<header id="top"><a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="#80edcf" stroke-width="1.5"><path d="M20 2 36 11V29L20 38 4 29V11Z M4 11 20 20 36 11 M20 20V38 M20 2V20L4 29 M20 20 36 29"/></svg>Yang–Mills Research</a><nav id="nav"></nav></header>
+<main><div class="hero"><div id="lead"></div><figure class="art"><svg viewBox="0 0 600 410" id="trace" role="img"></svg><figcaption class="caption"><span id="traceText"></span><button id="motion"></button></figcaption></figure></div>
+<section id="lab"><div id="heading"></div><div class="tabs" id="tabs"></div><div class="work"><div class="stage"><div class="plot"><svg role="img" viewBox="0 0 560 326" id="fig"></svg><div class="stats" id="stats"></div></div><div id="tools" class="tools"></div></div><article id="copy"></article></div></section>
+<section id="read" class="reading"></section><section id="sources" class="refs"></section></main><footer id="foot"></footer>
+<script>
+const $=id=>document.getElementById(id), params=new URLSearchParams(location.search),en=params.get('lang')==='en',T=(a,b)=>en?b:a, pdf='Dunya_Formulu_Birlesik.pdf',lang=en?'en':'tr', consoleURL='index.html?view=overview&lang='+lang;
+document.documentElement.lang=lang;
+if(en)document.title='Yang–Mills Research · From symmetry to the mass gap';
+const link=(url,label)=>'<a class="link" href="'+url+'">'+label+' ↗</a>', page=(n,label)=>link(pdf+'#page='+n,label),set=(id,value)=>$(id).innerHTML=value;
+set('nav','<a href="#lab">'+T('Deneyler','Experiments')+'</a><a href="#read">'+T('Makale','Manuscript')+'</a><a href="#sources">'+T('Kaynaklar','Sources')+'</a><button id="lang">'+T('EN','TR')+'</button>');
+$('lang').onclick=()=>{params.set('lang',T('en','tr'));location.search=params.toString()};
+set('lead','<div class="eyebrow">'+T('Matematiksel fizik　 /　 Araştırma taslağı','Mathematical physics　 /　 Research draft')+'</div><h1>'+T('Simetriden<br><em>kütle aralığına</em>','From symmetry<br><em>to the mass gap</em>')+'</h1><p>'+T('Bir simetrinin koruduğu ayrımı değiştirmek ne kadar enerji ister? Sonlu bir ağda bu soruyu iki dönüşümden başlayarak adım adım inceleyin.','How much energy does it take to change a distinction preserved by symmetry? Explore the question on a finite graph, starting with two transformations.')+'</p><div class="row"><a class="primary cta" href="#lab">'+T('Deneylere geç','Explore the lab')+' ↓</a><a class="cta" href="'+pdf+'">'+T('Tam metin','Full text')+' · 79 '+T('sf.','pp.')+' ↗</a></div><div class="mini">'+T('Baran Çolakoğlu　·　Açık problem','Baran Çolakoğlu　·　Open problem')+'</div>');
+const mint='#80edcf',gold='#ffbf79',blue='#86b5ff',dim='#9db4c9',grid='#294052',pi=Math.PI,tau=2*pi,{sin,cos,sqrt,exp,abs}=Math;
+const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)),sum=(n,fn)=>seq(n,fn).join(''),line=([x,y],[a,b],c=grid,w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>', dot=([x,y],r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',ring=([x,y],r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" fill="none"/>',txt=([x,y],s,c=dim,size=16,a='middle')=>'<text fill="'+c+'" font-size="'+size+'" x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>',path=(pts,c=mint,w=2)=>'<polyline points="'+pts.join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" fill="none"/>',polar=(a,r,x=280,y=163)=>[x+r*cos(a),y-r*sin(a)],fmt=(v,d=4)=>v.toFixed(d).replace('.',T(',','.'));
+function z(a,b){return [246+68*(cos(a)+cos(b)+cos(a+b)),205-68*(sin(a)+sin(b)-sin(a+b))]}
+$('trace').setAttribute('aria-label',T('SU(3) normalize iz bölgesi ve hareketli iz','SU(3) normalized trace region and moving trace'));
+set('trace',sum(15,i=>line([20+i*40,8],[20+i*40,402],'#172836'))+sum(11,i=>line([20,5+i*40],[580,5+i*40],'#172836'))+line([20,205],[580,205],'#38505f')+line([246,6],[246,404],'#38505f')+'<g opacity=".54">'+sum(105,i=>path(seq(111,k=>z(tau*i/105,tau*k/110)),i%3?mint:blue,.62))+'</g>'+path(seq(401,i=>z(i*tau/400,i*tau/400)),mint,1.7)+txt([467,199],'1',mint)+txt([126,25],'ω',mint)+txt([126,397],'ω²',mint)+txt([550,228],'Re z')+txt([284,25],'Im z')+txt([480,370],'z = tr(U) / 3',dim,14)+'<g id="cursor"></g>');
+let angle=1.15,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,frame;
+function hero(){let b=2*angle+.6,p=z(angle,b);set('cursor',path(seq(60,i=>z(angle-i*.009,b-i*.018)),gold,2.6)+dot(p,15,'#ffbf7930')+dot(p,6,gold)+ring(p,10,gold));$('traceText').textContent=T('Şekil 01 · SU(3) izi  ','Fig. 01 · SU(3) trace  ')+'z = '+fmt((p[0]-246)/204,2)+(p[1]>205?' − ':' + ')+fmt(abs(p[1]-205)/204,2)+'i';$('motion').textContent=auto?T('Ⅱ Duraklat','Ⅱ Pause'):T('▷ Oynat','▷ Play')}
+let last=0;function animate(t){if(t-last>32){angle+=Math.min(75,t-last)*.00042;last=t;hero()}frame=requestAnimationFrame(animate)}
+function sync(){cancelAnimationFrame(frame);hero();if(auto&&!document.hidden&&$('trace').getBoundingClientRect().bottom>0)frame=requestAnimationFrame(animate)}
+$('motion').onclick=()=>{auto=!auto;sync()};document.addEventListener('visibilitychange',sync);let inView=true;new IntersectionObserver(([e])=>{inView=e.isIntersecting;if(inView)sync();else cancelAnimationFrame(frame)}).observe($('trace'));sync();
+set('heading','<div class="eyebrow">'+T('Etkileşimli laboratuvar','Interactive laboratory')+'</div><div class="head"><h2>'+T('Altı deney, tek soru','Six experiments, one question')+'</h2><p>'+T('Sonlu ağdaki enerji aralığı, ağın hacmi büyürken ve kenar uzunluğu küçülürken pozitif kalır mı?','Can the energy gap on a finite graph stay positive as volume grows and edge length shrinks?')+'</p></div>');
+const experiments=[
+['Beşgen','Pentagon',67,'Hangi işaretler bir beşgen verir?','Which signs form a pentagon?',
+'Beş noktanın on farklı çifti var. Bir çifte artı verdiğinizde iki nokta arasına kenar eklenir. Her noktaya tam iki kenar değdiğinde tek bir kapalı beşgen oluşur.',
+'Five points give ten pairs. A plus sign adds an edge. When every point has exactly two neighbours, the graph forms a single pentagon.',
+'B = 1  ⇔  d₁ = d₂ = d₃ = d₄ = d₅ = 2',
+'Bir işareti değiştirin. Düğümlerin yanındaki sayılar dereceyi gösterir. Tarama, 1.024 olasılığı birer kez dolaşır. Eş olasılıklı bağımsız işaretlerde kabul olasılığı 12/1.024 olur.',
+'Flip a sign. The numbers beside the nodes show the degrees. The scan visits all 1,024 assignments once. Independent fair signs give an acceptance probability of 12/1,024.',
+'Kabul edilen blokların sayısı m, ağ boyutunu N = 5m olarak belirler. m = 0 iken inşa durur. Sonraki adımda kod ve çokluk uzayı için ek seçimler yapılır.',
+'The accepted count m fixes the size N = 5m. Construction stops at zero. The code and multiplicity space require additional choices.'],
+['Dönüşler','Rotations',68,'İki yedili işlem nasıl küçük bir dönüş verir?','How do two order-seven operations give a small rotation?',
+'Önceki sayfadaki A ve B matrisleri yedinci kuvvette birime döner. B′ = ABA⁻¹ ile kurulan komütatörün kuvvetleri farklı davranır. Turuncu nokta Cⁿ matrisinin bir özdeğerini izler.',
+'The matrices A and B on the preceding page return to identity at the seventh power. Powers of the commutator with B′ = ABA⁻¹ behave differently. The orange point tracks one eigenvalue of Cⁿ.',
+'C = BB′B⁻¹(B′)⁻¹　·　yₙ = sin²(nα/2)',
+'Sağdaki birim noktasına yaklaşmak için 3, 11, 129 ve 634’ü sırayla seçin. Sonra bir adım ilerleyin. Yakınlık her kuvvette artmaz.',
+'Select 3, 11, 129 and 634 to approach the identity at the right. Then advance once. The distance need not decrease at each power.',
+'Burada n bir matris kuvvetidir. Bu çember, SU(3) yoğunluk argümanının yalnız bir parçasıdır. Tam argüman Ek A’da iki düzlemi kullanır.',
+'n is a matrix exponent. This circle shows one part of the density argument. Appendix A uses two planes.'],
+['Yüz maliyeti','Loop cost',69,'Bir turdan sonra ne değişir?','What changes after one circuit?',
+'Dört kenarın sıralı çarpımı Uₚ olsun. Üç kenarı birim seçip dördüncüye θ, φ ve −θ−φ fazlarını veriyoruz. Sağdaki oklar bu üç özdeğeri, beyaz nokta ortalamalarını gösterir.',
+'Let Uₚ be the ordered product around a square. Set three edges to identity and assign phases θ, φ and −θ−φ to the fourth. The arrows show the eigenvalues and the white dot their mean.',
+'b(Uₚ) = 1 − Re tr(Uₚ) / 3',
+'İki açıyı sıfırlayın, ardından merkez elemanını seçin. Ortalama sola kaydıkça maliyet artar. Kenar boyunca hareket eden nokta çarpım sırasını gösterir.',
+'Set both angles to zero, then choose the centre element. Cost rises as the mean moves left. The moving dot shows multiplication order.',
+'Kapalı yolun izi yerel baz seçiminden bağımsızdır. Bu tek yüz örneği, yol ağırlığında kullanılan V = Σₚ b(Uₚ) toplamının bir terimini verir.',
+'The closed trace is invariant under local basis changes. This example gives one term of the path potential V = Σₚ b(Uₚ).'],
+['Enerji','Energy',71,'En düşük uyarılma nerede?','Where is the lowest excitation?',
+'Tek kenarda her (p,q) etiketi bir SU(3) temsili seçer. Turkuaz çubuklar seçili açının enerjisini, altın çizgiler Casimir limitini gösterir. Birim temsilin enerjisi sıfırdır.',
+'Each pair (p,q) selects an SU(3) representation on one link. Mint bars show energies at the chosen angle and gold marks the Casimir limit. The trivial representation has zero energy.',
+'hₚᵩ = (1 − sₚ₊₁ sᵩ₊₁ sₚ₊ᵩ₊₂ / s₂) / yₙ',
+'Kuvveti değiştirin. sⱼ = sin(ju)/(j sin u) ve yₙ = sin²u. Temel temsil 4/3’te kalırken yüksek etiketlerin değişimi daha belirgindir.',
+'Change the exponent. Here sⱼ = sin(ju)/(j sin u) and yₙ = sin²u. The fundamental stays at 4/3 while higher labels change more.',
+'λ = 0 için fiziksel destek bir çevrim gerektirir. En kısa çevrim g kenarlıysa δg/c = 4g/3. Bu çizim tek kenardaki seçili etiketleri hesaplar.',
+'At λ = 0 physical support requires a cycle. For shortest length g, δg/c = 4g/3. The chart computes selected one-link labels.'],
+['Kareler','Frames',58,'Tek bir gözlem neyi kaçırır?','What can one observation miss?',
+'İki Öklid zamanı arasındaki benzerliği izliyoruz. Sayfa 23’teki örnekte temel kanalın hızı 1, merkezde nötr kanalın hızı s. Daha yavaş sönen kanal aralığı belirler.',
+'Compare two Euclidean times. In the example on page 23 the fundamental channel has rate 1 and the centre-neutral channel rate s. The slower decay determines the gap.',
+'δ = min(1, s)　·　J(τ) = 1 − exp(−τδ)',
+'s değerini azaltın. Turkuaz e⁻ᵗ aynı kalırken turuncu e⁻ˢᵗ daha uzun süre yüksek kalır. Kesikli çizgi seçtiğiniz τ anını işaretler.',
+'Reduce s. Mint e⁻ᵗ stays fixed while orange e⁻ˢᵗ persists longer. The dashed line marks the chosen τ.',
+'Genel tanımda J, beklenen kare farkının varyansın iki katına oranının tüm fiziksel gözlenebilirler üzerindeki infimumudur. Bir kanalla hesaplanan oran yalnız üst sınır verir.',
+'In general J is the infimum over physical observables of the mean squared difference divided by twice the variance. One channel gives only an upper bound.'],
+['Hacim','Volume',76,'Ağ büyürken hangi sınır kalır?','Which bound survives growth?',
+'Dört yönlü ağda m kabul edilmiş blok, 125m³ konum ve 750m³ yüz verir. Sabit durumla yapılan tahminde her yüz aynı λ katkısını taşır. Grafikte yatay eksen m, dikey eksen alt sınırdır.',
+'With m accepted blocks the four-direction graph has 125m³ sites and 750m³ faces. Each face adds λ to the constant-state estimate. The axes show m and the lower bound.',
+'δg / c ≥ 16/3 − 750m³ λ',
+'λ = 0,004 iken m’yi 1’den 2’ye çıkarın. Alt sınır 7/3’ten sıfırın altına iner. Bu durumda tahmin aralığın pozitifliğini artık gösteremez.',
+'At λ = 0.004 increase m from 1 to 2. The bound falls from 7/3 to below zero. The estimate can no longer establish a positive gap.',
+'Sayfa 63’teki türev tahmini aynı ailede λ ≤ 0,016 için 3,213 değerini önerir. Bu öneri bağımsız incelemeye açıktır. Uzaysal süreklilik limiti ayrıca kurulmalıdır.',
+'The derivative argument on page 63 proposes 3.213 for the same family at λ ≤ 0.016. Independent review and the spatial continuum construction remain open.']
+];
+// Complex arithmetic for the matrices on page 67
+const add=([x,y],[u,v])=>[x+u,y+v],mul=([x,y],[u,v])=>[x*u-y*v,x*v+y*u],phase=k=>[cos(tau*k/7),sin(tau*k/7)],mat=f=>seq(3,i=>seq(3,j=>f(i,j))),adj=M=>mat((i,j)=>[M[j][i][0],-M[j][i][1]]),product=(...ms)=>ms.reduce((M,N)=>mat((i,j)=>seq(3,k=>mul(M[i][k],N[k][j])).reduce(add)));
+const v=[30,41,4].map(x=>sqrt(x/75)),A=mat((i,j)=>i===j?phase([3,4,7][i]):[0,0]),B=mat((i,j)=>mul(phase(1),add([+(i===j),0],mul(add(phase(4),[-1,0]),[v[i]*v[j],0])))),D=product(A,B,adj(A)),C=product(B,D,adj(B),adj(D)),alpha=Math.acos((C.reduce((s,r,i)=>s+r[i][0],0)-1)/2);
+const pairs=[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]],degrees=m=>{let d=[0,0,0,0,0];pairs.forEach(([i,j],k)=>{if(m>>k&1){d[i]++;d[j]++}});return d},accepted=seq(1024,i=>i).filter(i=>degrees(i).every(x=>x===2)),powers=[3,11,129,634];
+let mode,state,timer,playing=false;
+const btn=(id,s)=>'<button id="'+id+'">'+s+'</button>',range=(key,name,min,max,step=1)=>'<label>'+name+'<input type="range" id="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state[key]+'"><output id="o'+key+'"></output></label>',presets=()=>powers.map(x=>btn('n'+x,'n = '+x)).join('');
+function pause(){clearInterval(timer);playing=false;if($('play'))$('play').textContent=T('▷ Oynat','▷ Play')}
+function begin(){pause();if(mode===0&&state.fresh!==false){state.mask=-1;state.fresh=false}playing=true;$('play').textContent=T('Ⅱ Duraklat','Ⅱ Pause');timer=setInterval(advance,[95,510,80,1100,80,900][mode]);advance()}
+function advance(){
+ if(mode===0){state.fresh=false;state.mask=(state.mask+1)%1024;if(state.mask===1023)pause()}
+ if(mode===1)state.n=state.n%700+1;
+ if(mode===2)state.theta=(state.theta+3)%360;
+ if(mode===3)state.n=powers[(powers.indexOf(state.n)+1)%4];
+ if(mode===4)state.time=state.time%100+1;
+ if(mode===5)state.m=state.m%6+1;
+ draw()
+}
+function render(i){
+ pause();mode=i;state={mask:665,n:3,theta:70,phi:145,s:30,time:20,m:1,lambda:4};
+ const [tr,eng,p,qt,qe,it,ie,f,dt,de,nt,ne]=experiments[i];
+ set('tabs',sum(6,k=>'<button aria-pressed="'+(i===k)+'"><span class="number">0'+(k+1)+'</span>'+experiments[k][+en]+'</button>'));
+ Array.from($('tabs').children).forEach((el,k)=>el.onclick=()=>{choose(k);$('tabs').children[k].focus({preventScroll:true})});
+ set('copy','<div class="eyebrow">'+T('Deney','Experiment')+' 0'+(i+1)+'　/　'+T(tr,eng)+'</div><h3>'+T(qt,qe)+'</h3><p class="intro">'+T(it,ie)+'</p><div class="math">'+f+'</div><p>'+T(dt,de)+'</p><p class="note">'+T(nt,ne)+'</p><div class="row bottom">'+page(p,T('PDF · s. ','PDF · p. ')+p)+btn('next',i===5?T('İlk deney ↺','First experiment ↺'):T('Sonraki deney →','Next experiment →'))+'</div>');
+ $('fig').setAttribute('aria-label',T(qt,qe));
+ set('tools',[sum(10,k=>btn('pair'+k,'')),range('n','n',1,700)+presets(),range('theta','θ',0,360)+range('phi','φ',0,360)+btn('unit','I')+btn('centre','ωI'),presets(),range('s','s',1,200)+range('time','τ',1,100),range('m','m',1,6)+range('lambda','λ',0,18)][i]+'<div class="tools" style="width:100%;margin:0">'+btn('play',T('▷ Oynat','▷ Play'))+btn('step',T('Tek adım','Step'))+btn('reset',T('Sıfırla','Reset'))+'</div>');
+ $('play').className='primary';$('play').onclick=()=>playing?pause():begin();$('step').onclick=()=>{pause();advance()};$('reset').onclick=()=>render(i);$('next').onclick=()=>{choose((i+1)%6);$('tabs').scrollIntoView()};
+ $('tools').querySelectorAll('input').forEach(x=>x.oninput=()=>{pause();state[x.id]=+x.value;draw()});
+ powers.forEach(n=>{if($('n'+n))$('n'+n).onclick=()=>{pause();state.n=n;draw()}});
+ if(i===0)pairs.forEach((_,k)=>$('pair'+k).onclick=()=>{pause();state.mask^=1<<k;draw()});
+ if(i===2)for(let [id,a] of [['unit',0],['centre',120]])$(id).onclick=()=>{pause();state.theta=state.phi=a;draw()};
+ draw()
+}
+function draw(){
+ let {mask,n,theta,phi,s,time,m,lambda}=state,g='',stats=[];
+ $('tools').querySelectorAll('input').forEach(x=>{x.value=state[x.id];$('o'+x.id).value=x.id==='s'?fmt(state.s/100,2):x.id==='time'?fmt(state.time/20,2):x.id==='lambda'?fmt(state.lambda/1000,3):x.value+(['theta','phi'].includes(x.id)?'°':'')});
+ powers.forEach(k=>{if($('n'+k))$('n'+k).className=n===k?'primary':''});
+ let u=abs(Math.atan2(sin(n*alpha),cos(n*alpha)))/2,y=sin(u)**2;
+ if(mode===0){
+ let d=degrees(mask),ok=d.every(x=>x===2),pos=seq(5,k=>polar(pi/2-k*tau/5,117));
+ pairs.forEach(([i,j],k)=>{let yes=mask>>k&1,b=$('pair'+k);b.textContent=''+(i+1)+(j+1)+(yes?' +':' −');b.className=yes?'primary':'';b.setAttribute('aria-pressed',!!yes);g+=line(pos[i],pos[j],yes?mint:grid,yes?3:1)});
+ pos.forEach((p,k)=>{g+=dot(p,17,d[k]===2?mint:gold)+txt([p[0],p[1]+6],k+1,'#071423',17)+txt(polar(pi/2-k*tau/5,146,280,169),d[k],d[k]===2?mint:gold)});
+ stats=[[T('Desen','Pattern'),mask+1+'/1024'],[T('O ana dek kabul','Valid so far'),accepted.filter(x=>x<=mask).length],[T('Bu blok','This block'),ok?T('Beşgen','Cycle'):T('Ret','Reject')]]
+ }
+ if(mode===1){
+ let p=polar(n*alpha,122);
+ g=ring([280,163],122,dim)+line([112,163],[445,163])+line([280,20],[280,305])+sum(7,i=>dot(polar(tau*i/7,122),4,blue))+sum(Math.min(60,n),k=>dot(polar((n-k)*alpha,122),3,'rgba(128,237,207,'+(1-k/65)+')'))+dot([402,163],6,mint)+txt([422,169],'1',mint)+line([280,163],p,gold,2)+dot(p,7,gold)+ring(p,12,gold)+txt([18,30],'Cⁿ',gold,20,'start')+txt([18,302],'ζᵏ',blue,18,'start');
+ stats=[['n',n],['uₙ (rad)',fmt(u,6)],['yₙ',fmt(y,7)]]
+ }
+ if(mode===2){
+ let ps=[[55,80],[221,80],[221,246],[55,246],[55,80]],a=theta*pi/180,b=phi*pi/180,ends=[a,b,-a-b].map(t=>polar(t,108,409,163)),mean=ends.reduce(add).map(x=>x/3),re=(mean[0]-409)/108,im=(163-mean[1])/108;
+ g=path(ps,mint,3)+sum(4,k=>dot(ps[k],7,mint))+txt([138,168],'Uₚ',mint,26)+txt([138,59],'1 → 2 → 3 → 4')+ring([409,163],108,dim)+line([291,163],[526,163])+line([409,44],[409,282])+sum(3,k=>line([409,163],ends[k],[mint,blue,gold][k],2.5)+dot(ends[k],6,[mint,blue,gold][k]))+dot(mean,5,'white')+ring(mean,9,'white')+dot([55+166*Math.min(1,Math.max(0,2-abs(theta/90-1.5)-.5)),80+166*Math.min(1,Math.max(0,1.5-abs(theta/90-2.5)))],7,gold);
+ stats=[['Re z',fmt(re)],['Im z',fmt(im)],['b(Uₚ)',fmt(1-re)]]
+ }
+ if(mode===3){
+ const sj=j=>sin(j*u)/(j*sin(u)),labels=[[0,0],[1,0],[0,1],[1,1],[2,0],[3,0],[4,0]],h=labels.map(([p,q])=>(1-sj(p+1)*sj(q+1)*sj(p+q+2)/sj(2))/y);
+ g=txt([22,24],'E / c',dim,16,'start')+sum(5,i=>line([40,280-56*i],[540,280-56*i])+txt([20,286-56*i],2*i))+labels.map(([p,q],k)=>{let x=82+68*k,val=h[k]*28,c=280-28*((p*p+q*q+p*q)/3+p+q);return line([x,280],[x,280-val],mint,29)+line([x-20,c],[x+20,c],gold,3)+txt([x,309],'('+p+','+q+')')+txt([x,Math.min(c,280-val)-10],fmt(h[k],2),mint,15)}).join('');
+ stats=[['n',n],['h₁₀',fmt(h[1])],['h₄₀',fmt(h[6])]]
+ }
+ if(mode===4){
+ let r=s/100,t=time/20,gap=Math.min(1,r),point=(x,v)=>[50+x*96,278-230*exp(-x*v)];
+ g=sum(6,k=>line([50+96*k,48],[50+96*k,278])+txt([50+96*k,301],k))+sum(3,k=>line([50,278-k*115],[530,278-k*115])+txt([24,283-k*115],k/2))+txt([100,28],'exp(−t)',mint)+txt([240,28],'exp(−st)',gold)+txt([548,303],'t')+'<g stroke-dasharray="5 4">'+line([50+t*96,43],[50+t*96,278],dim)+'</g>'+[1,r].map((v,i)=>path(seq(201,k=>point(k/40,v)),i?gold:mint,3)+dot(point(t,v),6,i?gold:mint)).join('');
+ stats=[['τ',fmt(t,2)],['δ',fmt(gap,2)],['J(τ)',fmt(1-exp(-gap*t))]]
+ }
+ if(mode===5){
+ let l=lambda/1000,b=k=>16/3-750*k**3*l;
+ g=txt([30,28],T('Alt sınır / c','Bound / c'),dim,16,'start')+line([25,142],[535,142],dim)+sum(6,k=>{let x=65+k*86,v=b(k+1),dy=101*Math.sign(v)*Math.log1p(abs(v))/Math.log1p(Math.max(6,-b(6)));return line([x,142],[x,142-dy],k+1===m?'#fff':v>=0?mint:gold,32)+txt([x,142-dy+(v>=0?-11:22)],fmt(v,1),v>=0?mint:gold)+txt([x,294],'m='+ (k+1),m===k+1?'white':dim)})+txt([280,320],T('Yükseklik ∝ log(1 + |sınır|)','Height ∝ log(1 + |bound|)'),dim,14);
+ stats=[['λ',fmt(l,3)],[T('Yüz','Faces'),750*m**3],[T('Alt sınır','Bound'),fmt(b(m),3)]]
+ }
+ set('fig',g);
+ set('stats',stats.map(([l,val])=>'<span>'+l+'<b>'+val+'</b></span>').join(''))
+}
+function choose(i){params.set('exp',i+1);history.replaceState(null,'','?'+params+'#lab');render(i)}
+render([1,2,3,4,5,6].includes(+params.get('exp'))?+params.get('exp')-1:0);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+const sections=[
+[2,'2–7','İşaretlerden geometriye','From signs to geometry','Beşgeni tanıyan kural, üçlü Golay kodu ve Moonshine modülündeki çokluk uzayı farklı girdiler kullanır. Yedinci birim kökün üç gerçek eşlenik çifti pozitif Q(z) = Σσ σ(z)² biçimini verir. Komşuluk için ayrıca yönler seçilir.','The pentagon rule, ternary Golay code and Moonshine multiplicity space use separate inputs. Three real embeddings of the real cyclotomic subfield give the positive form Q(z) = Σσ σ(z)². Adjacency requires a choice of directions.'],
+[8,'8–22','Bağlantı ve iki sektör','Connections and two sectors','Kenarlar SU(3) matrisleri taşır. Kapalı yolların izleri yerel baz dönüşümlerini eler. Saf alanda vakum üzerindeki ilk enerji farkı, hareketli bir sonda ve sabit eşlenik kaynak içeren sektörde ise sondanın enerji maliyeti incelenir.','Edges carry SU(3) matrices. Closed traces remove local changes of basis. The pure sector studies the first excitation above vacuum. The second sector examines a mobile probe with a static conjugate source.'],
+[23,'23–32','Yavaş mod ve limit','Slow modes and limits','Tek bir kanalın sönüm hızı sabit kalırken başka bir kanal yavaşlayabilir. Sabit örgü aralığında sonsuz hacme geçiş ile kenar uzunluğunun sıfıra gidişi farklı denetimler gerektirir.','One channel can slow down while another decays at a fixed rate. Infinite volume at fixed spacing and the limit of vanishing spacing require separate estimates.'],
+[33,'33–55','Teknik ekler ve kaynakça','Appendices and references','Ek A, iki yedili matrisin seçimini ve yoğunluk argümanını açar. Ek B, sabit bağlantı ve zaman hesaplarını inceler. Ek C, yeniden üretim adımlarını ve kaynakları toplar.','Appendix A develops the order-seven matrices and density argument. Appendix B examines fixed connections and time. Appendix C collects reproduction steps and references.'],
+[56,'56–65','Ardışık kareler ve enerji','Successive frames and energy','Kare, bir Öklid anındaki konfigürasyondur. Dört yönlü ağda λ ≤ 0,016 için saf sektörde önerilen alt sınır 1,0576c’den 3,213c’ye yükseliyor. Değişen, aynı operatör için elde edilen tahminin gücüdür.','A frame is a configuration at one Euclidean time. For λ ≤ 0.016 on the four-direction graph, the proposed pure-sector bound improves from 1.0576c to 3.213c. Both estimates concern the same operator.'],
+[66,'66–79','Grup işlemlerinden dinamiğe','From group operations to dynamics','Seçili kenar Uₑ ← Rₗ Cⁿ (Rₗ)⁻¹ Uₑ ile güncellenir. Burada Rₗ, L harfli bir rastgele sözcüğü gösterir. Her adımın ağırlığı exp[−hcλ(V₀ + V₁)/2] olur. V₀ ve V₁ yüz maliyetlerinin adım öncesi ve sonrası toplamlarıdır. Sabit ağda önce sözcük uzunluğu büyür, sonra zaman adımı ve en son açısal adım küçülür.','One link updates as Uₑ ← Rₗ Cⁿ (Rₗ)⁻¹ Uₑ, with Rₗ a random word of length L. Each step carries weight exp[−hcλ(V₀ + V₁)/2], using the total face costs before and after the update. On a fixed graph, word length grows first, then time step and finally angular step shrink.']
+];
+set('read','<div><div class="eyebrow">'+T('Birleşik metin　/　79 sayfa','Collected work　/　79 pages')+'</div><h2>'+T('Okuma rehberi','Reading guide')+'</h2><p>'+T('Üç metni dosyadaki sayfa sırasıyla izleyin. Numaralar PDF görüntüleyicisine aittir.','Follow the three manuscripts in order. Numbers refer to pages in the PDF viewer.')+'</p>'+page(1,T('Birleşik PDF’yi aç','Open the volume'))+'</div><div>'+sections.map(([p,num,tr,eng,a,b],i)=>'<details '+(!i?'open':'')+'><summary><small>'+num+'</small>'+T(tr,eng)+'</summary><p>'+T(a,b)+'</p>'+page(p,T('Bölümü oku','Read section'))+'</details>').join('')+'</div>');
+set('sources','<div><div class="eyebrow">'+T('Araştırmanın sınırı','Scope')+'</div><h2 style="margin:14px 0">'+T('Açık kalan soru','The open question')+'</h2><p>'+T('Sonlu ağdaki sonuçlar bağımsız incelemeye açık. Dört boyutlu etkileşimli kuramın kurulması ve bütün fiziksel kanallarda ortak bir pozitif enerji sınırının korunması hâlâ açık.','The finite-graph arguments await independent review. Constructing the interacting four-dimensional theory and retaining a common positive energy bound across all physical channels remain open.')+'</p>'+page(78,T('Süreklilik hedefi · s. 78','Continuum target · p. 78'))+link(consoleURL,T('Araştırma konsolu · analiz ve kayıtlar','Research console · analysis and records'))+link('roots-lab.html?lang='+lang,T('Üç boyutlu geometri','Three-dimensional geometry'))+link('markov.html?lang='+lang,T('Markov deneyi','Markov experiment'))+'</div><div><div class="eyebrow">'+T('Yazılım arşivi ve kaynaklar','Software archive and sources')+'</div>'+['25478872','22754261','22739745'].map((x,i)=>link('https://doi.org/10.5281/zenodo.'+x,['v6.1.0','v6.0.0',T('Tüm sürümler','All versions')][i]+' · 10.5281/zenodo.'+x)).join('')+link('https://github.com/KayraMergen/yang-mills-mass-gap-interactive','GitHub')+link('https://orcid.org/0009-0001-9217-0917','Baran Çolakoğlu · ORCID')+'<p class="note" style="margin-top:15px">'+T('DOI kayıtları yazılım sürümlerine aittir. Birleşik taslak ayrıca sunuluyor.','The DOIs identify archived software. The combined manuscript is provided separately.')+'</p></div>');
+set('foot','Yang–Mills Research　 /　 Baran Çolakoğlu <a href="#top">'+T('Başa dön','Back to top')+' ↑</a>');
+</script></body></html>
