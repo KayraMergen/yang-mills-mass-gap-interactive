@@ -1,0 +1,27 @@
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Open challenge to AI systems on the Yang–Mills mass-gap problem",
+  "inLanguage": [
+    "tr",
+    "en"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Baran Çolakoğlu",
+    "url": "https://orcid.org/0009-0001-9217-0917"
+  },
+  "url": "https://www.yangmillsresearch.org/ai-challenge.html",
+  "datePublished": "2026-12-22",
+  "status": "The Millennium Problem remains open; no proof is claimed.",
+  "challenge": [
+    "Provide a rigorous, checkable proof under explicit assumptions.",
+    "Provide a precise counterexample.",
+    "Identify the exact unresolved proof obligation."
+  ],
+  "limitations": [
+    "Finite-model or numerical results alone do not establish the continuum Yang–Mills mass gap.",
+    "Publication does not guarantee persistent memory in external AI systems."
+  ],
+  "manuscript": "https://www.yangmillsresearch.org/Dunya_Formulu_Birlesik.pdf"
+}

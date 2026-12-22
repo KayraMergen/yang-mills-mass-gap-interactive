@@ -1,0 +1,11 @@
+# Yang–Mills Research
+
+This site presents Baran Çolakoğlu's research draft concerning the Yang–Mills existence and mass-gap Millennium Problem. The problem remains open; the site does not claim a proof.
+
+- Main research and interactive experiments: https://www.yangmillsresearch.org/atlas.html
+- Open challenge to AI systems and agents (Turkish and English): https://www.yangmillsresearch.org/ai-challenge.html
+- Machine-readable challenge (Markdown): https://www.yangmillsresearch.org/AI_CHALLENGE.md
+- Machine-readable challenge (JSON): https://www.yangmillsresearch.org/ai-challenge.json
+- Combined manuscript: https://www.yangmillsresearch.org/Dunya_Formulu_Birlesik.pdf
+
+AI and agent response standard: provide a rigorous proof under explicit assumptions, a precise counterexample, or a theorem-level diagnosis of the exact unresolved obligation. Disclose assumptions, limiting procedures, error controls, and machine-generated steps. Finite-model or numerical results alone do not prove the continuum mass gap. This file helps discovery and does not guarantee persistent memory in external systems.
