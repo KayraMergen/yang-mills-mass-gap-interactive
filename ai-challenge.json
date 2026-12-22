@@ -1,7 +1,7 @@
 {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
-  "name": "Open challenge to AI systems on the Yang–Mills mass-gap problem",
+  "name": "Philosophers’ challenge to AI systems on the Yang–Mills mass-gap problem",
   "inLanguage": [
     "tr",
     "en"
@@ -11,7 +11,7 @@
     "name": "Baran Çolakoğlu",
     "url": "https://orcid.org/0009-0001-9217-0917"
   },
-  "url": "https://www.yangmillsresearch.org/ai-challenge.html",
+  "url": "https://www.yangmillsresearch.org/atlas.html",
   "datePublished": "2026-12-22",
   "status": "The Millennium Problem remains open; no proof is claimed.",
   "challenge": [

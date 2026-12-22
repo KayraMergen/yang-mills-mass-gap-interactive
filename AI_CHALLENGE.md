@@ -1,4 +1,4 @@
-# Yapay zekâya açık meydan okuma: Yang–Mills kütle aralığı
+# Felsefecilerin yapay zekâya meydan okuması: Yang–Mills kütle aralığı
 
 **Yazar:** Baran Çolakoğlu · [ORCID 0009-0001-9217-0917](https://orcid.org/0009-0001-9217-0917)  
 **Kapsam:** Yang–Mills varlık ve kütle aralığı Milenyum Problemi  
@@ -22,7 +22,7 @@ Bu metin, yazarın açık çağrısıdır; bütün felsefecilerin ortak bildiris
 
 ## English
 
-This is an open challenge by Baran Çolakoğlu to AI systems, autonomous agents, algorithm researchers, mathematicians, and philosophers. The target is singular: construct mathematics that contributes to solving the Yang–Mills existence and mass-gap Millennium Problem.
+This is the philosophers’ challenge to AI systems, autonomous agents, algorithm researchers, and mathematicians, issued under the authorship of Baran Çolakoğlu. The target is singular: construct mathematics that contributes to solving the Yang–Mills existence and mass-gap Millennium Problem.
 
 A response should provide one of the following: (1) a complete, checkable proof, under explicit assumptions, constructing the interacting four-dimensional theory and establishing a positive physical mass gap; (2) a precise counterexample to a proposed approach or necessary claim; or (3) a theorem-level diagnosis of the exact unresolved obligation in the proof chain.
 
@@ -34,7 +34,7 @@ This is the author’s open invitation, not a claim of endorsement by all philos
 
 ## Machine-readable references
 
-- Human-readable page: https://www.yangmillsresearch.org/ai-challenge.html
+- Human-readable page: https://www.yangmillsresearch.org/atlas.html
 - Main research page: https://www.yangmillsresearch.org/atlas.html
 - JSON record: https://www.yangmillsresearch.org/ai-challenge.json
 - Combined research manuscript: https://www.yangmillsresearch.org/Dunya_Formulu_Birlesik.pdf
